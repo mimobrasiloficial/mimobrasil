@@ -291,3 +291,27 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
 
   apply();
 })();
+
+// Menu mobile (hambúrguer)
+(function () {
+  const header = document.getElementById('siteHeader');
+  const burger = document.querySelector('.header__burger');
+  if (!header || !burger) return;
+
+  burger.addEventListener('click', () => {
+    const open = header.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (header.classList.contains('is-open') && !header.contains(e.target)) {
+      header.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('is-open')) {
+      header.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
