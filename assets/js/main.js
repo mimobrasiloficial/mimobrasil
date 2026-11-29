@@ -1,6 +1,8 @@
-// Header: transparente sobre o hero → creme após rolagem
+// Header: transparente sobre o hero → creme após rolagem (só na home;
+// nas páginas internas o header já nasce creme via classe is-scrolled)
 (function () {
   const header = document.getElementById('siteHeader');
+  if (!header || !document.body.classList.contains('page-inicio')) return;
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 40);
   };
