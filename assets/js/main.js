@@ -189,3 +189,105 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
 
   refresh();
 })();
+
+// Loja — filtros de ocasião, categoria e sabor
+(function () {
+  const catalog = document.querySelector('.catalog');
+  if (!catalog) return;
+
+  const products = [...catalog.querySelectorAll('.catalog__grid .store-product')];
+  const countEl = catalog.querySelector('.catalog__count');
+  const occasionPills = [...document.querySelectorAll('.store__occasions .occasion')];
+  const clearBtn = catalog.querySelector('.filters__clear');
+
+  const OCCASION_MAP = {
+    'Todos os momentos': 'todos',
+    'Amor': 'amor',
+    'Amizade': 'amizade',
+    'Comemoração': 'comemoracao',
+    'Consolo': 'consolo',
+    'Conquista': 'conquista',
+    'Só vontade de chocolate': 'chocolate',
+  };
+  const CHECK_MAP = {
+    'Caixas personalizáveis': 'personalizadas',
+    'Caixas prontas': 'prontas',
+    'Barras': 'barras',
+    'Bombons': 'bombons',
+    'Ao leite': 'leite',
+    'Meio amargo / 70%': 'amargo',
+    'Branco': 'branco',
+    'Frutados': 'frutados',
+    'Recheados': 'recheados',
+  };
+
+  const state = { occasion: 'todos', cats: new Set(), sabores: new Set() };
+
+  const matches = (el, set, attr) => {
+    if (!set.size) return true;
+    const vals = (el.dataset[attr] || '').split(' ');
+    return vals.some((v) => set.has(v));
+  };
+
+  const apply = () => {
+    let visible = 0;
+    products.forEach((p) => {
+      const okOcc =
+        state.occasion === 'todos' ||
+        (p.dataset.ocasioes || '').split(' ').includes(state.occasion);
+      const ok =
+        okOcc &&
+        matches(p, state.cats, 'categorias') &&
+        matches(p, state.sabores, 'sabores');
+      p.style.display = ok ? '' : 'none';
+      if (ok) visible += 1;
+    });
+    if (countEl) {
+      countEl.textContent = `${visible} Mimo${visible === 1 ? '' : 's'} para você`;
+    }
+  };
+
+  occasionPills.forEach((pill) => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      occasionPills.forEach((x) => x.classList.remove('is-active'));
+      pill.classList.add('is-active');
+      state.occasion = OCCASION_MAP[pill.textContent.trim()] || 'todos';
+      apply();
+    });
+  });
+
+  catalog.querySelectorAll('.filter-check input[type="checkbox"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const label = input.closest('.filter-check').textContent.trim();
+      const key = CHECK_MAP[label];
+      if (!key) return;
+      const groupLabel = input
+        .closest('.filters__group')
+        .querySelector('.filters__label').textContent.trim();
+      const set = groupLabel === 'Categoria' ? state.cats : state.sabores;
+      if (input.checked) set.add(key);
+      else set.delete(key);
+      apply();
+    });
+  });
+
+  clearBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    catalog.querySelectorAll('.filter-check input').forEach((i) => {
+      i.checked = false;
+    });
+    state.cats.clear();
+    state.sabores.clear();
+    occasionPills.forEach((x, i) => x.classList.toggle('is-active', i === 0));
+    state.occasion = 'todos';
+    apply();
+  });
+
+  // Links decorativos do painel (organização, preço, ordenar) — evita salto para o topo
+  catalog.querySelectorAll('a[href="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => e.preventDefault());
+  });
+
+  apply();
+})();
