@@ -387,3 +387,101 @@ ATENÇÃO — criacao.html foi feita SEM get_design_context:
     * Os .js também existem localmente para o site funcionar no
       navegador — manter ambos em sincronia.
 ================================================================================
+
+================================================================================
+14. ATUALIZAÇÃO — 29/11/2026: TODAS AS TELAS IMPLEMENTADAS + MOBILE
+================================================================================
+
+STATUS GERAL: as 19 telas do Figma estão implementadas e no GitHub.
+Site no ar: https://mimobrasiloficial.github.io/mimobrasil/
+
+A) GIT/GITHUB (resolvido):
+   - Credencial local do git = conta pessoal ManelCamarg (NÃO a Mimo).
+   - Solução adotada: ManelCamarg adicionado como COLABORADOR (write)
+     no repo mimobrasiloficial/mimobrasil e convite aceito.
+   - Commits saem como "Mimo <mimobrasil.oficial@gmail.com>" (config
+     local de user.name/email); o push autentica como ManelCamarg.
+   - GitHub Desktop continua logado como mimobrasiloficial — sem conflito.
+
+B) TELAS NOVAS CRIADAS (todas fiéis ao Figma via get_design_context):
+   - login.html      (9:42329)  body.page-acesso + .auth
+   - cadastro.html   (9:42412)  body.page-acesso + .auth
+   - conta.html      (9:42518)  Minha conta da Lia Martins (.conta)
+   - favoritos.html  (9:43610)  Carinhos guardados (.fav)
+   - mimo-club.html  (9:42076)  Convite do Club (.club-hero/.club-gate)
+   - mimo-club-area.html (9:42161) Club logado: saldo, progresso,
+                        desafios, resgates, histórico (.club-*)
+   - checkout.html   (9:42859–9:43339) 4 etapas em UMA página:
+                        #dados → #entrega → #pagamento → #confirmacao
+                        navegação por hash via assets/js/checkout.js;
+                        frete (padrão R$12 / expressa R$22) atualiza o
+                        resumo lateral em tempo real; classes .ck-*
+   - sobre.html      (9:43488)  Manifesto, história, personalização,
+                        curadoria, valores, convite final (.sobre__*)
+   - Carrinho: drawer lateral montado via JS em main.js em TODAS as
+     páginas (classe .cart-overlay/.cart-drawer), com qtd +/-, remover,
+     subtotal e Mimos calculados; botão "Finalizar compra" → checkout.html
+   - CSS novo: .auth__*, .conta__*, .fav__*, .club-*, .cart-*, .ck-*,
+     .sobre__* — tudo em assets/css/style.css (agora ~2900 linhas)
+   - Assets novos em assets/img/: club-*, conta-criacao-*, fav-*,
+     cart-item-*, check-item-*, sobre-1..5.jpg, sobre-ondulacao.svg,
+     logo-simbolo.png
+
+C) FILTROS DA LOJA (agora funcionais):
+   - Cada .store-product em loja.html tem data-categorias,
+     data-sabores, data-ocasioes.
+   - main.js filtra em tempo real: checkboxes Categoria/Sabor
+     (OU dentro do grupo, E entre grupos), pills de ocasião,
+     "Limpar filtros", contador de resultados atualizado.
+   - Links decorativos "#" (organização, preço, ordenar) só evitam
+     o salto — sem lógica ainda.
+
+D) RESPONSIVIDADE (mobile-first, pedido do usuário — maioria acessa
+   pelo celular):
+   - Breakpoints novos no fim do style.css: 1280 / 1024 / 768 / 640 / 480.
+   - MENU MOBILE: botão .header__burger em TODAS as páginas (dentro de
+     .header__actions, último filho) abre .header__nav como dropdown
+     (só ≤1100px); JS em main.js (toggle .is-open, fecha ao clicar
+     fora/ESC). Links do menu sempre marrom.
+   - Header mobile: altura 88px (--header-height muda p/ 88px ≤768px),
+     logo 60px, texto "Minha conta" oculto, lupa some ≤480px.
+   - --margin-page: 80px → 40px (≤1280) → 24px (≤768) → 16px (≤480).
+   - Grades: produtos home 3→2→1 col; loja 3→2 (641–1024) →1 (≤640);
+     fav 3→2→1; club-rewards 4→2→1; values/about/pdp/conta/etc.
+     empilham ≤1100px.
+   - moments__gallery: scroll horizontal com snap ≤1024px.
+   - conta__orders e club-history: colunas com min-width + overflow-x.
+   - Tabelas internas: .conta__orders-head some ≤1100 e a linha
+     reorganiza (o que/status/total).
+
+E) VÍDEO DO HERO — REGRA DO USUÁRIO:
+   - Desktop e tablets (≥768px): vídeo assets/vid/mimo-hero.mp4 aparece.
+   - Celular (<768px): vídeo NÃO existe — fica o degradê de fundo
+     (.hero__video { display:none } em @media max-width:767px).
+
+F) BUG DO HEADER (corrigido):
+   - main.js alternava .is-scrolled em TODAS as páginas → no topo das
+     internas o header ficava transparente com ícones brancos sobre
+     fundo creme (invisível). Agora o toggle só roda em body.page-inicio;
+     páginas internas mantêm is-scrolled (header sempre creme/marrom).
+   - body das páginas produto*.html usa class="page-loja" (herda estilos).
+
+G) REGRA JS (confirmada e em uso):
+   - Editar SEMPRE assets/js/*.txt; antes de cada deploy copiar
+     .txt → .js (mesmo nome) e commitar os .js. .txt ficam no .gitignore.
+   - Nesta sessão também foi criado assets/js/checkout.txt → checkout.js.
+
+H) COMMITS DESTA SESSÃO (branch main):
+   - 1e56503  novas telas (login→sobre) + carrinho + assets
+   - dddc19f  filtros da loja
+   - d9347b7  responsividade geral + menu hambúrguer
+   - 98d46d2  fix header contraste + vídeo mobile + grid loja
+
+I) PENDÊNCIAS:
+   - URL do Facebook no rodapé ainda genérica (facebook.com).
+   - Validar copy/preços/fotos de criacao.html contra Figma 9:41834
+     (feita sem get_design_context — ver seção 12).
+   - Links "#" restantes: ordenar produtos, "Meus pedidos/Dados e
+     endereços" na conta, ajuda do rodapé, preço na filtro da loja.
+   - Testar visualmente no celular as telas novas (checkout, club).
+================================================================================
