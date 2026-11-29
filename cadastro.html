@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta — MIMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-acesso">
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <a class="header__logo" href="index.html" aria-label="MIMO — página inicial">
+      <img src="assets/img/logo.png" alt="MIMO — Mais que chocolate. Um momento.">
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="criacao.html">Monte seu Mimo</a>
+      <a href="mimo-club.html">Mimo Club</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__icon" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="header__icon" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+      </a>
+      <a class="header__account" href="login.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span>Conta</span>
+      </a>
+      <a class="header__cart" href="#" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="header__cart-count">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="auth__inner">
+      <!-- ===================== CARTÃO LATERAL ===================== -->
+      <aside class="auth__aside auth__aside--cadastro">
+        <img src="assets/img/logo-simbolo.png" alt="Símbolo MIMO" class="auth__aside-symbol">
+        <p class="chamada">Tem lugar para você</p>
+        <h2 class="auth__aside-title">Vamos criar<br>boas histórias<br>juntos?</h2>
+        <p class="apoio auth__aside-text">Uma conta para dar vida às suas ideias e guardar seus momentos favoritos.</p>
+
+        <div class="auth__benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5"/></svg>
+          <span>Salve seus Mimos criados</span>
+        </div>
+        <div class="auth__benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5"/></svg>
+          <span>Acompanhe cada pedido</span>
+        </div>
+        <div class="auth__benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5"/></svg>
+          <span>Participe do Mimo Club</span>
+        </div>
+      </aside>
+
+      <!-- ===================== FORMULÁRIO DE CADASTRO ===================== -->
+      <div class="auth__form auth__form--cadastro">
+        <p class="chamada">Seu primeiro passo</p>
+        <h1 class="display">Prazer em te conhecer.</h1>
+        <p class="apoio auth__form-intro auth__form-intro--sm">Conta um pouquinho de você. É rapidinho.</p>
+
+        <div class="auth__field">
+          <label class="auth__label" for="cadNome">Nome completo</label>
+          <input class="auth__input" type="text" id="cadNome" name="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+        </div>
+
+        <div class="auth__field">
+          <label class="auth__label" for="cadEmail">E-mail</label>
+          <input class="auth__input" type="email" id="cadEmail" name="email" placeholder="Seu melhor e-mail" autocomplete="email">
+        </div>
+
+        <div class="auth__row">
+          <div class="auth__field">
+            <label class="auth__label" for="cadCpf">CPF</label>
+            <input class="auth__input" type="text" id="cadCpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric">
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="cadCelular">Celular</label>
+            <input class="auth__input" type="tel" id="cadCelular" name="celular" placeholder="(00) 00000-0000" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="auth__field">
+          <label class="auth__label" for="cadSenha">Crie uma senha</label>
+          <input class="auth__input" type="password" id="cadSenha" name="senha" placeholder="Pelo menos 8 caracteres" autocomplete="new-password">
+        </div>
+
+        <div class="auth__field">
+          <label class="auth__label" for="cadSenha2">Confirme sua senha</label>
+          <input class="auth__input" type="password" id="cadSenha2" name="senha2" placeholder="Repita sua senha" autocomplete="new-password">
+        </div>
+
+        <label class="auth__check">
+          <input type="checkbox" name="termos" required>
+          <span class="auth__check-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          Li e aceito os Termos de uso e a Política de privacidade.
+        </label>
+
+        <label class="auth__check">
+          <input type="checkbox" name="novidades">
+          <span class="auth__check-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          Quero receber novidades e inspirações por e-mail. (Opcional)
+        </label>
+
+        <button class="btn btn--primary" type="submit">
+          Criar minha conta
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <p class="auth__form-note">Cadastro gratuito. Você pode alterar suas preferências quando quiser.</p>
+
+        <hr class="auth__divider">
+
+        <p class="auth__alt">Já tem conta? Entre no seu cantinho MIMO.</p>
+
+        <a href="login.html" class="btn btn--line">
+          Já tenho conta
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="MIMO" class="footer__logo">
+        <p class="footer__tagline">Mais que chocolate.<br>Um momento.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <p>contato@mimo.com.br</p>
+        <p>(11) 99999-9999</p>
+        <p>Rua das Flores, 123 — São Paulo, SP</p>
+        <p>Seg a Sex, das 9h às 18h</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ajuda</h4>
+        <a href="#">Perguntas frequentes</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/mimobrasil.oficial/" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@mimobrasil.oficial</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
+          <span>MIMO Chocolates</span>
+        </a>
+        <img src="assets/img/logo.png" alt="Símbolo MIMO" class="footer__symbol">
+      </div>
+    </div>
+
+    <hr class="footer__divider">
+    <div class="footer__legal">
+      <span>© 2026 MIMO — Todos os direitos reservados.</span>
+      <span>Feito com carinho em São Paulo.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

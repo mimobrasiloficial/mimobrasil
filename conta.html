@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha conta — MIMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-conta">
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <a class="header__logo" href="index.html" aria-label="MIMO — página inicial">
+      <img src="assets/img/logo.png" alt="MIMO — Mais que chocolate. Um momento.">
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="criacao.html">Monte seu Mimo</a>
+      <a href="mimo-club.html">Mimo Club</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__icon" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="header__icon" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+      </a>
+      <a class="header__account" href="conta.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span>Minha conta</span>
+      </a>
+      <a class="header__cart" href="#" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="header__cart-count">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="conta">
+    <!-- ===================== BOAS-VINDAS ===================== -->
+    <div class="conta__welcome">
+      <div class="conta__welcome-text">
+        <p class="chamada">Seu cantinho MIMO</p>
+        <h1 class="display conta__welcome-title">Oi, Lia. O carinho continua por aqui.</h1>
+        <p class="apoio conta__welcome-sub">Criações guardadas, momentos a caminho e tudo sobre você.</p>
+      </div>
+      <a href="mimo-club-area.html" class="conta__club-pill">240 Mimos · Ver meu Club ↗</a>
+    </div>
+
+    <!-- ===================== NAVEGAÇÃO DA CONTA ===================== -->
+    <nav class="occasions conta__nav" aria-label="Seções da conta">
+      <a href="conta.html" class="occasion is-active">Visão geral</a>
+      <a href="#" class="occasion">Meus Mimos criados</a>
+      <a href="#" class="occasion">Meus pedidos</a>
+      <a href="#" class="occasion">Dados e endereços</a>
+      <a href="login.html" class="occasion">Sair</a>
+    </nav>
+
+    <!-- ===================== MEUS MIMOS CRIADOS ===================== -->
+    <section class="conta__section">
+      <div class="conta__section-head">
+        <h2 class="display conta__section-title">Meus Mimos criados</h2>
+        <a href="criacao.html" class="btn btn--line">
+          Criar outro Mimo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="conta__creations">
+        <article class="conta__creation">
+          <div class="conta__creation-img">
+            <img src="assets/img/conta-criacao-1.jpg" alt="Mimo criado: Um abraço para a Ana">
+          </div>
+          <div class="conta__creation-info">
+            <h3 class="conta__creation-name">Um abraço para a Ana</h3>
+            <p class="conta__creation-meta">Rosé · Coração · Ao leite · Brigadeiro</p>
+            <p class="conta__creation-note">“Ana, que essa nova fase seja tão doce quanto você. Tô aqui, sempre. Com carinho, Lia ♡”</p>
+            <p class="conta__creation-price">R$ 89,90</p>
+            <a href="criacao.html" class="btn btn--line">
+              Comprar de novo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="conta__creation">
+          <div class="conta__creation-img">
+            <img src="assets/img/conta-criacao-2.jpg" alt="Mimo criado: Café com a Bia">
+          </div>
+          <div class="conta__creation-info">
+            <h3 class="conta__creation-name">Café com a Bia</h3>
+            <p class="conta__creation-meta">Caramelo · Bolinha · Ao leite · Doce de leite</p>
+            <p class="conta__creation-note">“Bia, para a gente dividir mais uma pausa boa. Com carinho, Lia.”</p>
+            <p class="conta__creation-price">R$ 89,90</p>
+            <a href="criacao.html" class="btn btn--line">
+              Comprar de novo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== MEUS PEDIDOS ===================== -->
+    <section class="conta__section">
+      <h2 class="display conta__section-title">Meus pedidos</h2>
+
+      <div class="conta__orders">
+        <div class="conta__orders-head">
+          <span class="conta__orders-col conta__orders-col--id">Pedido / data</span>
+          <span class="conta__orders-col conta__orders-col--what">Seu momento</span>
+          <span class="conta__orders-col conta__orders-col--status">Status</span>
+          <span class="conta__orders-col conta__orders-col--total">Total</span>
+        </div>
+
+        <div class="conta__order">
+          <hr class="conta__order-divider">
+          <div class="conta__order-row">
+            <div class="conta__order-id">
+              <span class="conta__order-num">#MIMO-1023</span>
+              <span class="conta__order-date">05/11/2026</span>
+            </div>
+            <p class="conta__order-what">Caixa Pronta Amor + Bombons de Morango</p>
+            <div class="conta__order-status">
+              <span class="conta__status">Em preparação</span>
+            </div>
+            <p class="conta__order-total">R$ 126,80</p>
+          </div>
+        </div>
+
+        <div class="conta__order">
+          <hr class="conta__order-divider">
+          <div class="conta__order-row">
+            <div class="conta__order-id">
+              <span class="conta__order-num">#MIMO-0984</span>
+              <span class="conta__order-date">22/10/2026</span>
+            </div>
+            <p class="conta__order-what">Caixa Mimo Personalizável</p>
+            <div class="conta__order-status">
+              <span class="conta__status">Entregue</span>
+            </div>
+            <p class="conta__order-total">R$ 101,90</p>
+          </div>
+        </div>
+      </div>
+      <p class="conta__orders-note">Dados demonstrativos. Os valores dos pedidos incluem frete de R$ 12,00.</p>
+    </section>
+
+    <!-- ===================== DADOS E ENDEREÇOS ===================== -->
+    <section class="conta__section">
+      <div class="conta__cards">
+        <article class="conta__card">
+          <div class="conta__card-head">
+            <h3 class="conta__card-title">Dados pessoais</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          </div>
+          <div class="conta__card-body">
+            <p>Lia Martins</p>
+            <p>lia@mimo.exemplo</p>
+            <p>Celular: (11) 90000-0000</p>
+          </div>
+          <p class="conta__card-note">CPF: ***.***.***-00 • dados de exemplo</p>
+          <a href="#" class="btn btn--line">
+            Editar meus dados
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="conta__card">
+          <div class="conta__card-head">
+            <h3 class="conta__card-title">Endereços</h3>
+            <span class="conta__status">Principal</span>
+          </div>
+          <div class="conta__card-body">
+            <p>Casa • Lia Martins</p>
+            <p>Rua Exemplo, 120 · apto 32</p>
+            <p>Centro · São Paulo / SP · CEP 01000-000</p>
+          </div>
+          <p class="conta__card-note">Endereço e contatos ilustrativos, sem entrega real.</p>
+          <a href="#" class="btn btn--line">
+            Gerenciar endereços
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="MIMO" class="footer__logo">
+        <p class="footer__tagline">Mais que chocolate.<br>Um momento.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <p>contato@mimo.com.br</p>
+        <p>(11) 99999-9999</p>
+        <p>Rua das Flores, 123 — São Paulo, SP</p>
+        <p>Seg a Sex, das 9h às 18h</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ajuda</h4>
+        <a href="#">Perguntas frequentes</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/mimobrasil.oficial/" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@mimobrasil.oficial</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
+          <span>MIMO Chocolates</span>
+        </a>
+        <img src="assets/img/logo.png" alt="Símbolo MIMO" class="footer__symbol">
+      </div>
+    </div>
+
+    <hr class="footer__divider">
+    <div class="footer__legal">
+      <span>© 2026 MIMO — Todos os direitos reservados.</span>
+      <span>Feito com carinho em São Paulo.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

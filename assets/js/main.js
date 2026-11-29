@@ -18,3 +18,174 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
   // TODO: substituir por player de vídeo quando o asset estiver disponível
   console.info('Hero: vídeo ainda não configurado.');
 });
+
+// Carrinho lateral (drawer) — montado via JS para valer em todas as páginas
+(function () {
+  const cartBtn = document.querySelector('.header__cart');
+  if (!cartBtn) return;
+
+  const brl = (v) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const items = [
+    {
+      img: 'assets/img/cart-item-1.jpg',
+      alt: 'Caixa Mimo Personalizável',
+      name: 'Caixa Mimo Personalizável',
+      meta: 'Rosé · 12 corações · Ao leite · Brigadeiro',
+      price: 89.9,
+      msg: 'Para: Ana · “Ana, que essa nova fase seja tão doce quanto você. Tô aqui, sempre. Com carinho, Lia ♡”',
+      qty: 1,
+    },
+    {
+      img: 'assets/img/cart-item-2.jpg',
+      alt: 'Barra Meio Amargo 70%',
+      name: 'Barra Meio Amargo 70%',
+      meta: '90 g · 1 unidade',
+      price: 24.9,
+      msg: 'Sem mensagem personalizada',
+      qty: 1,
+    },
+  ];
+
+  const itemHTML = (it) => `
+    <div class="cart__item" data-price="${it.price}">
+      <div class="cart__item-top">
+        <div class="cart__item-img"><img src="${it.img}" alt="${it.alt}"></div>
+        <div class="cart__item-details">
+          <p class="cart__item-name">${it.name}</p>
+          <p class="cart__item-meta">${it.meta}</p>
+          <p class="cart__item-price cart__line-total">1 × ${brl(it.price)}</p>
+        </div>
+      </div>
+      <div class="cart__item-msg">${it.msg}</div>
+      <div class="cart__item-foot">
+        <div class="cart__qty">
+          <button type="button" data-act="dec" aria-label="Diminuir quantidade">−</button>
+          <span class="cart__qty-value">${it.qty}</span>
+          <button type="button" data-act="inc" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button type="button" class="cart__remove">Remover</button>
+      </div>
+      <hr class="cart__divider">
+    </div>`;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'cart-overlay';
+  overlay.innerHTML = `
+    <aside class="cart-drawer" role="dialog" aria-label="Seu carrinho">
+      <div class="cart__head">
+        <h2 class="cart__title">Seu carrinho (<span class="cart__count">2</span>)</h2>
+        <button type="button" class="cart__close" aria-label="Fechar carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="cart__sub">Tem carinho esperando para chegar.</p>
+      <hr class="cart__divider">
+      <div class="cart__items">${items.map(itemHTML).join('')}</div>
+      <p class="cart__empty" hidden>Seu carrinho está vazio. Que tal montar um Mimo?</p>
+      <div class="cart__totals">
+        <div class="cart__subtotal">
+          <span class="cart__subtotal-label">Subtotal</span>
+          <span class="cart__subtotal-value cart__subtotal-val">${brl(114.8)}</span>
+        </div>
+        <div class="cart__notes">
+          <p>Frete calculado na próxima etapa.</p>
+          <p>Embalagem e bilhete incluídos no Mimo personalizado.</p>
+        </div>
+      </div>
+      <div class="cart__club">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></svg>
+        <p>Este pedido rende <strong class="cart__club-points">57</strong> Mimos no seu Club.</p>
+      </div>
+      <div class="cart__actions">
+        <a href="checkout.html" class="btn btn--primary">
+          Finalizar compra
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button type="button" class="btn btn--line cart__continue">
+          Continuar escolhendo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="cart__fineprint">Sem pressa. O momento é seu.</p>
+    </aside>`;
+  document.body.appendChild(overlay);
+
+  const drawer = overlay.querySelector('.cart-drawer');
+  const itemsEl = overlay.querySelector('.cart__items');
+  const emptyEl = overlay.querySelector('.cart__empty');
+  const countEl = overlay.querySelector('.cart__count');
+  const subtotalEl = overlay.querySelector('.cart__subtotal-val');
+  const pointsEl = overlay.querySelector('.cart__club-points');
+  const totalsEl = overlay.querySelector('.cart__totals');
+  const clubEl = overlay.querySelector('.cart__club');
+  const actionsEl = overlay.querySelector('.cart__actions');
+
+  const open = () => {
+    overlay.classList.add('is-open');
+    drawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    overlay.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
+
+  cartBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    open();
+  });
+  overlay.querySelector('.cart__close').addEventListener('click', close);
+  overlay.querySelector('.cart__continue').addEventListener('click', close);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+
+  const refresh = () => {
+    const nodes = [...itemsEl.querySelectorAll('.cart__item')];
+    let count = 0;
+    let total = 0;
+    nodes.forEach((node) => {
+      const qty = parseInt(node.querySelector('.cart__qty-value').textContent, 10) || 0;
+      const price = parseFloat(node.dataset.price);
+      count += qty;
+      total += qty * price;
+      node.querySelector('.cart__line-total').textContent = `${qty} × ${brl(price)}`;
+    });
+    countEl.textContent = count;
+    subtotalEl.textContent = brl(total);
+    pointsEl.textContent = Math.round(total / 2);
+    const empty = nodes.length === 0;
+    emptyEl.hidden = !empty;
+    [totalsEl, clubEl, actionsEl].forEach((el) => (el.style.display = empty ? 'none' : ''));
+  };
+
+  itemsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const item = btn.closest('.cart__item');
+    const qtyEl = item.querySelector('.cart__qty-value');
+    let qty = parseInt(qtyEl.textContent, 10) || 1;
+
+    if (btn.dataset.act === 'inc') qty += 1;
+    if (btn.dataset.act === 'dec') qty = Math.max(0, qty - 1);
+    if (btn.classList.contains('cart__remove')) {
+      item.remove();
+      refresh();
+      return;
+    }
+    if (qty === 0) {
+      item.remove();
+    } else {
+      qtyEl.textContent = qty;
+    }
+    refresh();
+  });
+
+  refresh();
+})();

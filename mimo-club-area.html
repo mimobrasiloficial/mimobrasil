@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Mimo Club — MIMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-club">
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <a class="header__logo" href="index.html" aria-label="MIMO — página inicial">
+      <img src="assets/img/logo.png" alt="MIMO — Mais que chocolate. Um momento.">
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="criacao.html">Monte seu Mimo</a>
+      <a href="mimo-club.html" class="is-active">Mimo Club</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__icon" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="header__icon" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+      </a>
+      <a class="header__account" href="conta.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span>Minha conta</span>
+      </a>
+      <a class="header__cart" href="#" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="header__cart-count">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="club-area">
+    <!-- ===================== BOAS-VINDAS ===================== -->
+    <div class="club-area__welcome">
+      <div class="club-area__welcome-text">
+        <p class="chamada">Seu Mimo Club</p>
+        <h1 class="display club-area__welcome-title">Oi, Lia. Vamos criar mais momentos?</h1>
+        <p class="apoio club-area__welcome-sub">Suas ideias, suas trocas e seus carinhos têm valor por aqui.</p>
+      </div>
+      <img src="assets/img/logo-simbolo.png" alt="Símbolo MIMO" class="club-area__symbol">
+    </div>
+
+    <!-- ===================== SALDO E PRÓXIMO CARINHO ===================== -->
+    <div class="club-balance">
+      <div class="club-saldo">
+        <p class="club-saldo__label">SEU SALDO DISPONÍVEL</p>
+        <p class="club-saldo__value">240 Mimos</p>
+        <p class="club-saldo__note">Criatividade boa também vira recompensa.</p>
+      </div>
+      <div class="club-progress">
+        <p class="chamada">Seu próximo desbloqueio</p>
+        <h2 class="display club-progress__title">Faltam 60 Mimos para o cartão personalizado.</h2>
+        <div class="club-progress__bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+          <div class="club-progress__fill"></div>
+        </div>
+        <div class="club-progress__scale">
+          <span>240 de 300 Mimos</span>
+          <span>Você está quase lá ♡</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== DESAFIO DO MÊS ===================== -->
+    <section class="club-challenge">
+      <div class="club-challenge__text">
+        <span class="club-gate__pill occasion">Desafio de novembro · criatividade em ação</span>
+        <h2 class="display club-challenge__title">Crie um Mimo para<br>alguém especial. +50 Mimos</h2>
+        <p class="apoio">Escolha uma pessoa, conte o que ela significa e salve sua criação com uma mensagem. Não precisa comprar para participar.</p>
+        <a href="criacao.html" class="btn btn--primary">
+          Participar do desafio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="club-challenge__note">Até 30/11 • 1 participação por conta • regra ilustrativa</p>
+      </div>
+      <div class="club-challenge__photo">
+        <img src="assets/img/club-desafio.jpg" alt="Mimo criado para alguém especial">
+      </div>
+    </section>
+
+    <!-- ===================== DESBLOQUEÁVEIS ===================== -->
+    <section class="club-rewards__section">
+      <div class="club-rewards__head">
+        <h2 class="display club-rewards__title">Carinhos para desbloquear.</h2>
+        <p class="club-rewards__saldo">Seu saldo: 240 Mimos</p>
+      </div>
+      <div class="club-rewards">
+        <article class="club-reward">
+          <div class="club-reward__img"><img src="assets/img/club-resgate-1.jpg" alt="Embalagem especial"></div>
+          <div class="club-reward__info">
+            <h3 class="club-reward__name">Embalagem especial</h3>
+            <p class="club-reward__cost">200 Mimos</p>
+            <span class="club-reward__pill club-reward__pill--ready">Resgatar agora ↗</span>
+          </div>
+        </article>
+        <article class="club-reward">
+          <div class="club-reward__img"><img src="assets/img/club-resgate-2.jpg" alt="Cartão personalizado"></div>
+          <div class="club-reward__info">
+            <h3 class="club-reward__name">Cartão personalizado</h3>
+            <p class="club-reward__cost">300 Mimos</p>
+            <span class="club-reward__pill">🔒 Continue criando</span>
+          </div>
+        </article>
+        <article class="club-reward">
+          <div class="club-reward__img"><img src="assets/img/club-resgate-3.jpg" alt="Produto exclusivo"></div>
+          <div class="club-reward__info">
+            <h3 class="club-reward__name">Produto exclusivo</h3>
+            <p class="club-reward__cost">450 Mimos</p>
+            <span class="club-reward__pill">🔒 Continue criando</span>
+          </div>
+        </article>
+        <article class="club-reward">
+          <div class="club-reward__img"><img src="assets/img/club-resgate-4.jpg" alt="Acesso antecipado"></div>
+          <div class="club-reward__info">
+            <h3 class="club-reward__name">Acesso antecipado</h3>
+            <p class="club-reward__cost">600 Mimos</p>
+            <span class="club-reward__pill">🔒 Continue criando</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== COMO GANHAR ===================== -->
+    <section class="club-earn">
+      <h2 class="display club-earn__title">Mimos vêm de muitos jeitos.</h2>
+      <div class="club-earn__grid">
+        <div class="club-earn__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <h3>Comprar</h3>
+          <p>Nesta seleção, ganhe cerca de 1 Mimo a cada R$ 2 em produtos.</p>
+        </div>
+        <div class="club-earn__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+          <h3>Avaliar</h3>
+          <p>+15 Mimos ao contar como foi seu momento.</p>
+        </div>
+        <div class="club-earn__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <h3>Compartilhar criações</h3>
+          <p>+20 Mimos ao publicar uma criação pelo Club.</p>
+        </div>
+        <div class="club-earn__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <h3>Indicar amigos</h3>
+          <p>+30 Mimos quando sua indicação criar uma conta.</p>
+        </div>
+      </div>
+      <p class="club-earn__note">Valores e regras demonstrativos. Bônus de interação limitados a uma ação elegível por período.</p>
+    </section>
+
+    <!-- ===================== HISTÓRICO ===================== -->
+    <section class="club-history">
+      <div class="club-history__head">
+        <h2 class="display club-history__title">Seu caminho até aqui.</h2>
+        <span class="club-gate__pill occasion">Todos os movimentos ⌄</span>
+      </div>
+      <div class="club-history__cols">
+        <span class="club-history__col--date">DATA</span>
+        <span class="club-history__col--what">MOMENTO</span>
+        <span class="club-history__col--mimos">MIMOS</span>
+      </div>
+      <div class="club-history__entries">
+        <div class="club-history__entry">
+          <hr class="club-history__divider">
+          <div class="club-history__row">
+            <span class="club-history__date">08/11/2026</span>
+            <span class="club-history__what">Compartilhou “Um abraço para a Ana”</span>
+            <span class="club-history__mimos">+20 Mimos</span>
+          </div>
+        </div>
+        <div class="club-history__entry">
+          <hr class="club-history__divider">
+          <div class="club-history__row">
+            <span class="club-history__date">05/11/2026</span>
+            <span class="club-history__what">Resgatou embalagem especial</span>
+            <span class="club-history__mimos">−200 Mimos</span>
+          </div>
+        </div>
+        <div class="club-history__entry">
+          <hr class="club-history__divider">
+          <div class="club-history__row">
+            <span class="club-history__date">02/11/2026</span>
+            <span class="club-history__what">Concluiu o desafio de criatividade</span>
+            <span class="club-history__mimos">+50 Mimos</span>
+          </div>
+        </div>
+        <div class="club-history__entry">
+          <hr class="club-history__divider">
+          <div class="club-history__row">
+            <span class="club-history__date">01/11/2026</span>
+            <span class="club-history__what">Saldo anterior • compras e participações</span>
+            <span class="club-history__mimos">+370 Mimos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="MIMO" class="footer__logo">
+        <p class="footer__tagline">Mais que chocolate.<br>Um momento.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <p>contato@mimo.com.br</p>
+        <p>(11) 99999-9999</p>
+        <p>Rua das Flores, 123 — São Paulo, SP</p>
+        <p>Seg a Sex, das 9h às 18h</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ajuda</h4>
+        <a href="#">Perguntas frequentes</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/mimobrasil.oficial/" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@mimobrasil.oficial</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
+          <span>MIMO Chocolates</span>
+        </a>
+        <img src="assets/img/logo.png" alt="Símbolo MIMO" class="footer__symbol">
+      </div>
+    </div>
+
+    <hr class="footer__divider">
+    <div class="footer__legal">
+      <span>© 2026 MIMO — Todos os direitos reservados.</span>
+      <span>Feito com carinho em São Paulo.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

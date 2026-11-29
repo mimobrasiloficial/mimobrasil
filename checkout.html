@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — MIMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-checkout">
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="site-header is-scrolled" id="siteHeader">
+    <a class="header__logo" href="index.html" aria-label="MIMO — página inicial">
+      <img src="assets/img/logo.png" alt="MIMO — Mais que chocolate. Um momento.">
+    </a>
+
+    <nav class="header__nav" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="criacao.html">Monte seu Mimo</a>
+      <a href="mimo-club.html">Mimo Club</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="header__icon" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="header__icon" href="favoritos.html" aria-label="Favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+      </a>
+      <a class="header__account" href="conta.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span>Minha conta</span>
+      </a>
+      <a class="header__cart" href="#" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="header__cart-count">2</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout">
+    <!-- ===================== ETAPAS ===================== -->
+    <div class="ck-head">
+      <div class="ck-secure">
+        <p class="ck-secure-title">Seu Mimo está quase a caminho</p>
+        <div class="ck-secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Ambiente de compra • demonstração</span>
+        </div>
+      </div>
+      <div class="ck-steps" id="ckSteps">
+        <div class="ck-step is-active" data-step="dados">
+          <span class="ck-step-num">01</span>
+          <span class="ck-step-label">Dados</span>
+        </div>
+        <div class="ck-step" data-step="entrega">
+          <span class="ck-step-num">02</span>
+          <span class="ck-step-label">Entrega</span>
+        </div>
+        <div class="ck-step" data-step="pagamento">
+          <span class="ck-step-num">03</span>
+          <span class="ck-step-label">Pagamento</span>
+        </div>
+        <div class="ck-step" data-step="confirmacao">
+          <span class="ck-step-num">04</span>
+          <span class="ck-step-label">Confirmação</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ck-body">
+      <!-- ===================== ETAPA 1 · DADOS ===================== -->
+      <section class="ck-panel is-active" data-panel="dados">
+        <h1 class="display ck-title">Primeiro, vamos te conhecer.</h1>
+        <p class="apoio ck-sub">Você já está conectada como Lia. Confere se está tudo certinho.</p>
+
+        <div class="ck-account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;color:var(--color-marrom)"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Lia Martins · lia@mimo.exemplo</p>
+          <span class="ck-account-switch">Trocar conta</span>
+        </div>
+
+        <div class="auth__field">
+          <label class="auth__label" for="ck-nome">Nome completo</label>
+          <input class="auth__input" id="ck-nome" type="text" value="Lia Martins">
+        </div>
+        <div class="auth__field">
+          <label class="auth__label" for="ck-email">E-mail para acompanhar o pedido</label>
+          <input class="auth__input" id="ck-email" type="email" value="lia@mimo.exemplo">
+        </div>
+        <div class="auth__row">
+          <div class="auth__field">
+            <label class="auth__label" for="ck-cpf">CPF</label>
+            <input class="auth__input" id="ck-cpf" type="text" value="***.***.***-00">
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="ck-fone">Celular</label>
+            <input class="auth__input" id="ck-fone" type="tel" value="(11) 90000-0000">
+          </div>
+        </div>
+        <p class="ck-note">Dados ilustrativos. Na compra real, informe um CPF válido e um telefone de contato.</p>
+
+        <hr class="ck-divider-line">
+        <label class="auth__check ck-terms">
+          <input type="checkbox" checked>
+          <span class="auth__check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span>Li e aceito os Termos de uso e a Política de privacidade.</span>
+        </label>
+        <p class="apoio ck-sub" style="font-size:11px">Seus dados servem para cuidar do seu pedido e te avisar de cada etapa.</p>
+
+        <button type="button" class="btn btn--primary ck-btn-full" data-next="entrega">
+          Continuar para entrega
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a href="loja.html" class="ck-back">← Voltar à loja</a>
+      </section>
+
+      <!-- ===================== ETAPA 2 · ENTREGA ===================== -->
+      <section class="ck-panel" data-panel="entrega">
+        <h1 class="display ck-title">Onde o carinho vai chegar?</h1>
+        <p class="apoio ck-sub">Escolha o endereço e o ritmo da entrega.</p>
+
+        <div class="ck-saved-address">
+          <p>✓ Casa · Lia Martins</p>
+          <button type="button" class="ck-outline-btn">Usar outro endereço</button>
+        </div>
+
+        <div class="ck-cep-row">
+          <div class="auth__field">
+            <label class="auth__label" for="ck-cep">CEP</label>
+            <input class="auth__input" id="ck-cep" type="text" value="01000-000">
+          </div>
+          <button type="button" class="btn btn--line ck-outline-btn" style="align-self:flex-end">Calcular frete
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="ck-note">CEP e endereço ilustrativos. Valores de frete demonstrativos.</p>
+
+        <div class="auth__field">
+          <label class="auth__label" for="ck-dest">Destinatário</label>
+          <input class="auth__input" id="ck-dest" type="text" value="Lia Martins">
+        </div>
+        <div class="auth__row">
+          <div class="auth__field">
+            <label class="auth__label" for="ck-rua">Rua</label>
+            <input class="auth__input" id="ck-rua" type="text" value="Rua Exemplo">
+          </div>
+          <div class="auth__field" style="max-width:130px">
+            <label class="auth__label" for="ck-num">Número</label>
+            <input class="auth__input" id="ck-num" type="text" value="120">
+          </div>
+        </div>
+        <div class="auth__row">
+          <div class="auth__field">
+            <label class="auth__label" for="ck-complemento">Complemento</label>
+            <input class="auth__input" id="ck-complemento" type="text" value="Apto 32">
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="ck-bairro">Bairro</label>
+            <input class="auth__input" id="ck-bairro" type="text" value="Centro">
+          </div>
+        </div>
+        <div class="auth__row">
+          <div class="auth__field">
+            <label class="auth__label" for="ck-cidade">Cidade</label>
+            <input class="auth__input" id="ck-cidade" type="text" value="São Paulo">
+          </div>
+          <div class="auth__field" style="max-width:150px">
+            <label class="auth__label" for="ck-uf">Estado</label>
+            <input class="auth__input" id="ck-uf" type="text" value="SP">
+          </div>
+        </div>
+
+        <hr class="ck-divider-line">
+        <h2 class="display ck-section-title">Seu jeito de receber</h2>
+
+        <button type="button" class="ck-ship-option is-selected" data-frete="12" data-frete-nome="Entrega padrão" data-prazo="até 5 dias úteis após a confirmação · previsão 16/11">
+          <span class="ck-radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="ck-ship-info">
+            <span class="ck-ship-name">Entrega padrão</span>
+            <span class="ck-ship-meta">Até 5 dias úteis após a confirmação · previsão 16/11</span>
+          </span>
+          <span class="ck-ship-price">R$ 12,00</span>
+        </button>
+        <button type="button" class="ck-ship-option" data-frete="22" data-frete-nome="Entrega expressa" data-prazo="até 2 dias úteis após a confirmação">
+          <span class="ck-radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="ck-ship-info">
+            <span class="ck-ship-name">Entrega expressa</span>
+            <span class="ck-ship-meta">Até 2 dias úteis após a confirmação</span>
+          </span>
+          <span class="ck-ship-price">R$ 22,00</span>
+        </button>
+
+        <button type="button" class="btn btn--primary ck-btn-full" data-next="pagamento">
+          Continuar para pagamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="ck-back" data-prev="dados">← Voltar aos dados</button>
+      </section>
+
+      <!-- ===================== ETAPA 3 · PAGAMENTO ===================== -->
+      <section class="ck-panel" data-panel="pagamento">
+        <h1 class="display ck-title">Último passo antes do sorriso.</h1>
+        <p class="apoio ck-sub">Escolha como pagar. Seu presente já tem tudo para ser especial.</p>
+
+        <div class="ck-pay-tabs">
+          <button type="button" class="ck-pay-tab is-active">✓ Cartão de crédito</button>
+          <button type="button" class="ck-pay-tab">Pix</button>
+          <button type="button" class="ck-pay-tab">Boleto</button>
+        </div>
+
+        <div class="ck-card-box">
+          <div class="ck-card-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <h3>Cartão de crédito</h3>
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="ck-cartao">Número do cartão</label>
+            <input class="auth__input" id="ck-cartao" type="text" value="••••  ••••  ••••  4242">
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="ck-nome-cartao">Nome impresso no cartão</label>
+            <input class="auth__input" id="ck-nome-cartao" type="text" value="LIA MARTINS">
+          </div>
+          <div class="auth__row">
+            <div class="auth__field">
+              <label class="auth__label" for="ck-validade">Validade</label>
+              <input class="auth__input" id="ck-validade" type="text" value="12/29">
+            </div>
+            <div class="auth__field">
+              <label class="auth__label" for="ck-cvv">CVV</label>
+              <input class="auth__input" id="ck-cvv" type="text" value="•••">
+            </div>
+          </div>
+          <div class="auth__field">
+            <label class="auth__label" for="ck-parcelas">Parcelamento</label>
+            <input class="auth__input" id="ck-parcelas" type="text" value="2x de R$ 63,40 sem juros">
+          </div>
+          <p class="ck-note">Dados de cartão fictícios. Nenhum pagamento é processado neste projeto.</p>
+        </div>
+
+        <div class="ck-dest-box">
+          <div class="ck-dest-head">
+            <strong>Seu Mimo vai para</strong>
+            <span class="ck-account-switch">Alterar</span>
+          </div>
+          <p>Lia Martins · Rua Exemplo, 120 · apto 32<br>Centro · São Paulo / SP · CEP 01000-000</p>
+          <p class="ck-dest-meta">Entrega padrão · R$ 12,00 · previsão 16/11 (ilustrativa)</p>
+        </div>
+
+        <p class="apoio ck-sub" style="font-size:11px">Ao confirmar, você concorda com os Termos de compra.</p>
+
+        <button type="button" class="btn btn--primary ck-btn-full" data-next="confirmacao">
+          <span class="ck-pay-total">Confirmar e pagar R$ 126,80</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="ck-secure-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Seus dados merecem cuidado, do começo ao fim.</span>
+        </div>
+        <button type="button" class="ck-back" data-prev="entrega">← Voltar à entrega</button>
+      </section>
+
+      <!-- ===================== ETAPA 4 · CONFIRMAÇÃO ===================== -->
+      <section class="ck-panel" data-panel="confirmacao">
+        <div class="ck-done">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <p class="ck-order-tag">Pedido #MIMO-1024 • 09/11/2026</p>
+        <h1 class="display ck-done-title">Pronto, Lia.<br>Seu carinho vai virar MIMO.</h1>
+        <p class="apoio ck-done-sub">Pagamento aprovado. Agora a gente cuida de cada detalhe para o seu momento chegar bonito.</p>
+        <p class="apoio ck-done-email">Enviamos a confirmação para lia@mimo.exemplo.</p>
+
+        <div class="ck-order-status">
+          <div class="ck-order-status-head">
+            <h3>Agora é com a gente.</h3>
+            <span class="ck-status-pill">Pagamento aprovado</span>
+          </div>
+          <div class="ck-order-steps">
+            <div class="ck-order-step is-done">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <p>Confirmado</p>
+            </div>
+            <div class="ck-order-step">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+              <p>Preparação</p>
+            </div>
+            <div class="ck-order-step">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              <p>Entrega</p>
+            </div>
+          </div>
+          <hr class="ck-divider-line">
+          <div class="ck-order-lines">
+            <p>Entrega para Lia Martins<br>Rua Exemplo, 120 · apto 32 · Centro<br>São Paulo / SP · CEP 01000-000</p>
+            <p class="ck-order-meta">Entrega padrão · previsão: 16/11/2026<br>Cartão final 4242 · 2x de R$ 63,40 sem juros</p>
+          </div>
+          <p class="ck-order-note">Pedido, endereço, pagamento e prazo demonstrativos.</p>
+        </div>
+
+        <div class="ck-club-earn">
+          <img src="assets/img/logo-simbolo.png" alt="Símbolo MIMO">
+          <div class="ck-club-earn-text">
+            <h3>Você ganhou 57 Mimos com este pedido</h3>
+            <p>Seu novo saldo: 297 Mimos. Falta só um pouquinho para o cartão personalizado.</p>
+          </div>
+        </div>
+
+        <div class="ck-actions-row">
+          <a href="conta.html" class="btn btn--primary">
+            Acompanhar meu pedido
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="mimo-club-area.html" class="btn btn--line">
+            Ver meu Mimo Club
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <p class="apoio ck-thanks">Obrigada por transformar esse momento com a gente. ♡</p>
+      </section>
+
+      <!-- ===================== RESUMO LATERAL ===================== -->
+      <aside class="ck-resumo">
+        <h2 class="display ck-resumo-title">Seu momento, em uma caixa.</h2>
+        <p class="apoio ck-resumo-note">2 itens • um carinho para a Ana e uma pausa para você.</p>
+
+        <div class="ck-resumo-items">
+          <div class="ck-ri">
+            <div class="ck-ri-top">
+              <div class="ck-ri-img"><img src="assets/img/check-item-1.jpg" alt="Caixa Mimo Personalizável"></div>
+              <div class="ck-ri-details">
+                <p class="ck-ri-name">Caixa Mimo Personalizável</p>
+                <p class="ck-ri-meta">Rosé · 12 corações · Ao leite · Brigadeiro</p>
+                <p class="ck-ri-price">1 × R$ 89,90</p>
+              </div>
+            </div>
+            <div class="ck-ri-msg">Para: Ana · “Ana, que essa nova fase seja tão doce quanto você. Tô aqui, sempre. Com carinho, Lia ♡”</div>
+            <hr class="ck-divider-line">
+          </div>
+          <div class="ck-ri">
+            <div class="ck-ri-top">
+              <div class="ck-ri-img"><img src="assets/img/check-item-2.jpg" alt="Barra Meio Amargo 70%"></div>
+              <div class="ck-ri-details">
+                <p class="ck-ri-name">Barra Meio Amargo 70%</p>
+                <p class="ck-ri-meta">90 g · 1 unidade</p>
+                <p class="ck-ri-price">1 × R$ 24,90</p>
+              </div>
+            </div>
+            <div class="ck-ri-msg">Sem mensagem personalizada</div>
+            <hr class="ck-divider-line">
+          </div>
+        </div>
+
+        <div class="ck-row">
+          <span>Produtos</span>
+          <span>R$ 114,80</span>
+        </div>
+        <div class="ck-row">
+          <span class="ck-frete-nome">Entrega padrão</span>
+          <span class="ck-frete-val">A calcular</span>
+        </div>
+        <hr class="ck-divider-line">
+        <div class="ck-total-row">
+          <span class="ck-total-label">Subtotal</span>
+          <span class="ck-total-value ck-total-val">R$ 114,80</span>
+        </div>
+        <div class="ck-mimos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></svg>
+          <p>Você ganhou 57 Mimos com este pedido</p>
+        </div>
+        <p class="apoio ck-resumo-note" style="font-size:10px">Mimos creditados após a confirmação do pagamento.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo.png" alt="MIMO" class="footer__logo">
+        <p class="footer__tagline">Mais que chocolate.<br>Um momento.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <p>contato@mimo.com.br</p>
+        <p>(11) 99999-9999</p>
+        <p>Rua das Flores, 123 — São Paulo, SP</p>
+        <p>Seg a Sex, das 9h às 18h</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ajuda</h4>
+        <a href="#">Perguntas frequentes</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Fale conosco</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Redes</h4>
+        <a href="https://www.instagram.com/mimobrasil.oficial/" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@mimobrasil.oficial</span>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="footer__social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg>
+          <span>MIMO Chocolates</span>
+        </a>
+        <img src="assets/img/logo.png" alt="Símbolo MIMO" class="footer__symbol">
+      </div>
+    </div>
+
+    <hr class="footer__divider">
+    <div class="footer__legal">
+      <span>© 2026 MIMO — Todos os direitos reservados.</span>
+      <span>Feito com carinho em São Paulo.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/checkout.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
