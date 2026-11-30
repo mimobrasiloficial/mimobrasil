@@ -2437,6 +2437,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--color-creme);
   font-weight: 600;
 }
+.club-reward__pill--disabled {
+  border-style: dashed;
+  opacity: 0.6;
+  font-weight: 400;
+}
 
 /* Como ganhar */
 .club-earn { display: flex; flex-direction: column; gap: 28px; }
