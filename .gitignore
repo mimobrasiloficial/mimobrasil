@@ -4,3 +4,6 @@ Desktop.ini
 
 # OneDrive da escola bloqueia .js — versao local fica como .txt
 assets/js/*.txt
+
+# Artefatos de auditoria responsiva (nao versionar)
+auditoria/
