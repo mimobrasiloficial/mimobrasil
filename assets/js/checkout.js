@@ -65,6 +65,7 @@
   const goTo = (step) => {
     const idx = steps.indexOf(step);
     if (idx === -1) return;
+    const prevPanel = [...panels].find((p) => p.classList.contains('is-active'))?.dataset.panel;
     panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === step));
     stepEls.forEach((el, i) => {
       el.classList.toggle('is-active', i === idx);
@@ -73,6 +74,11 @@
       if (num) num.textContent = i < idx ? '✓' : String(i + 1).padStart(2, '0');
     });
     if (step === 'pagamento') startPayCountdown();
+    // Compra concluída: limpa o carrinho somente ao sair do pagamento para a confirmação
+    if (step === 'confirmacao' && prevPanel === 'pagamento') {
+      window.MimoAuth?.saveCart?.([]);
+      document.dispatchEvent(new Event('mimo:cart-changed'));
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (location.hash !== `#${step}`) {
       history.replaceState(null, '', `#${step}`);

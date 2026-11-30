@@ -23,7 +23,7 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
 
 // ===== Conta e carrinho (persistidos no navegador — modo demonstração) =====
 window.MimoAuth = (function () {
-  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart' };
+  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart', seeded: 'mimo_seeded' };
   const DEMO = { name: 'Lia Martins', email: 'lia@mimo.com', senha: 'mimo123' };
 
   const DEMO_CART = [
@@ -121,6 +121,10 @@ window.MimoAuth = (function () {
     },
 
     seedCart() {
+      // Itens demo só aparecem no primeiro login — depois disso o
+      // carrinho reflete só o que o cliente adicionou/comprou
+      if (localStorage.getItem(KEYS.seeded)) return;
+      localStorage.setItem(KEYS.seeded, '1');
       if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
     },
   };
