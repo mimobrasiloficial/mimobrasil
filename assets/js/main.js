@@ -23,7 +23,7 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
 
 // ===== Conta e carrinho (persistidos no navegador — modo demonstração) =====
 window.MimoAuth = (function () {
-  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart', seeded: 'mimo_seeded' };
+  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart', seeded: 'mimo_seeded', points: 'mimo_points' };
   const DEMO = { name: 'Lia Martins', email: 'lia@mimo.com', senha: 'mimo123' };
 
   const DEMO_CART = [
@@ -146,6 +146,21 @@ window.MimoAuth = (function () {
       localStorage.setItem(KEYS.seeded, '1');
       if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
     },
+
+    points() {
+      const email = localStorage.getItem(KEYS.session);
+      if (!email) return 0;
+      const map = read(KEYS.points, {});
+      return map[email] || 0;
+    },
+
+    addPoints(n) {
+      const email = localStorage.getItem(KEYS.session);
+      if (!email || !n) return;
+      const map = read(KEYS.points, {});
+      map[email] = (map[email] || 0) + n;
+      write(KEYS.points, map);
+    },
   };
 })();
 
@@ -166,6 +181,44 @@ window.MimoAuth = (function () {
   if (user && welcome) {
     const first = user.name.trim().split(/\s+/)[0];
     welcome.textContent = welcome.textContent.replace(/Oi, [^.]+/, `Oi, ${first}`);
+  }
+
+  // Saldo de Mimos do Club — hidratado da conta logada
+  const points = window.MimoAuth.points();
+  document.querySelectorAll('.club-saldo__value').forEach((el) => {
+    el.textContent = `${points} Mimos`;
+  });
+  document.querySelectorAll('.club-rewards__saldo').forEach((el) => {
+    el.textContent = `Seu saldo: ${points} Mimos`;
+  });
+  document.querySelectorAll('.conta__club-pill').forEach((el) => {
+    el.textContent = `${points} Mimos · Ver meu Club ↗`;
+  });
+
+  // Progresso para o próximo benefício (Embalagem especial está
+  // desabilitada — os objetivos começam no Cartão de 300 Mimos)
+  const CLUB_GOALS = [
+    { name: 'o cartão personalizado', cost: 300 },
+    { name: 'o produto exclusivo', cost: 450 },
+    { name: 'o acesso antecipado', cost: 600 },
+  ];
+  const nextGoal = CLUB_GOALS.find((g) => points < g.cost);
+  const progressTitle = document.querySelector('.club-progress__title');
+  if (progressTitle) {
+    progressTitle.textContent = nextGoal
+      ? `Faltam ${nextGoal.cost - points} Mimos para ${nextGoal.name}.`
+      : 'Todos os benefícios do Club desbloqueados.';
+  }
+  const progressScale = document.querySelector('.club-progress__scale span');
+  if (progressScale && nextGoal) {
+    progressScale.textContent = `${points} de ${nextGoal.cost} Mimos`;
+  }
+  const progressFill = document.querySelector('.club-progress__fill');
+  const progressBar = document.querySelector('.club-progress__bar');
+  if (progressFill && progressBar && nextGoal) {
+    const pct = Math.min(100, Math.round((points / nextGoal.cost) * 100));
+    progressFill.style.width = `${pct}%`;
+    progressBar.setAttribute('aria-valuenow', pct);
   }
 
   // Área do Club exige conta: manda para o login e volta depois

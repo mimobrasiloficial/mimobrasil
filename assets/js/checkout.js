@@ -74,9 +74,15 @@
       if (num) num.textContent = i < idx ? '✓' : String(i + 1).padStart(2, '0');
     });
     if (step === 'pagamento') startPayCountdown();
-    // Compra concluída: limpa o carrinho somente ao sair do pagamento para a confirmação
+    // Compra concluída: credita Mimos do Club (total ÷ 2, mesma regra
+    // do drawer) e esvazia o carrinho — só ao sair do pagamento
     if (step === 'confirmacao' && prevPanel === 'pagamento') {
-      window.MimoAuth?.saveCart?.([]);
+      const auth = window.MimoAuth;
+      const cart = auth?.user?.() ? auth.cart() : [];
+      const total = cart.reduce((s, i) => s + (i.qty || 1) * (i.price || 0), 0);
+      const points = Math.round(total / 2);
+      auth?.saveCart?.([]);
+      if (points > 0) auth.addPoints(points);
       document.dispatchEvent(new Event('mimo:cart-changed'));
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
