@@ -32,10 +32,38 @@
   const save = document.querySelector('.pdp__save');
   save?.addEventListener('click', () => save.classList.toggle('is-active'));
 
-  // Adicionar ao carrinho: incrementa o contador do header
+  // Adicionar ao carrinho: exige login e grava o item de verdade
   const cartBtn = document.querySelector('.pdp__cart');
-  const count = document.querySelector('.header__cart-count');
   cartBtn?.addEventListener('click', () => {
-    if (count) count.textContent = parseInt(count.textContent, 10) + 1;
+    if (!window.MimoAuth?.user()) {
+      location.href =
+        'login.html?next=' + encodeURIComponent(location.pathname.split('/').pop());
+      return;
+    }
+
+    const name = document.querySelector('.pdp__title')?.textContent.trim() || 'Produto MIMO';
+    const meta = document.querySelector('.pdp__option')?.textContent.trim() || '';
+    const priceText = document.querySelector('.pdp__value')?.textContent || '';
+    const price =
+      parseFloat(priceText.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+    const img = document.querySelector('.pdp__main img')?.getAttribute('src') || '';
+    const qty = parseInt(document.querySelector('.pdp__qty-value')?.textContent, 10) || 1;
+
+    window.MimoAuth.add({
+      img,
+      alt: name,
+      name,
+      meta,
+      price,
+      msg: 'Sem mensagem personalizada',
+      qty,
+    });
+    document.dispatchEvent(new Event('mimo:cart-changed'));
+    window.MimoCart?.open();
+
+    cartBtn.childNodes[0].textContent = ' Adicionado! ';
+    setTimeout(() => {
+      cartBtn.childNodes[0].textContent = ' Adicionar ao carrinho ';
+    }, 1600);
   });
 })();

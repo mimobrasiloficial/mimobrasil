@@ -104,11 +104,41 @@
     input?.addEventListener('input', update);
   });
 
-  // Adicionar ao carrinho: incrementa o contador do header
-  const count = document.querySelector('.header__cart-count');
+  // Adicionar ao carrinho: exige login e grava a criação de verdade
   addBtn?.addEventListener('click', () => {
-    if (count) count.textContent = parseInt(count.textContent, 10) + 1;
-    const original = addBtn.innerHTML;
+    const price = parseFloat(
+      (totalValue?.textContent || '').replace(/[^\d,]/g, '').replace(',', '.')
+    ) || 0;
+
+    if (!price) {
+      addBtn.childNodes[0].textContent = ' Escolha suas opções primeiro! ';
+      setTimeout(() => {
+        addBtn.childNodes[0].textContent = ' Adicionar ao carrinho ';
+      }, 1600);
+      return;
+    }
+
+    if (!window.MimoAuth?.user()) {
+      location.href = 'login.html?next=criacao.html';
+      return;
+    }
+
+    const name = summaryTitle?.textContent.trim() || 'Mimo personalizado';
+    const meta = summaryDesc?.textContent.trim() || '';
+    const msg = bilhetePreview?.textContent.trim() || 'Sem mensagem personalizada';
+
+    window.MimoAuth.add({
+      img: sel.base?.img || 'assets/img/loja-banner.jpg',
+      alt: name,
+      name,
+      meta,
+      price,
+      msg,
+      qty: 1,
+    });
+    document.dispatchEvent(new Event('mimo:cart-changed'));
+    window.MimoCart?.open();
+
     addBtn.childNodes[0].textContent = ' Adicionado! ';
     setTimeout(() => {
       addBtn.childNodes[0].textContent = ' Adicionar ao carrinho ';

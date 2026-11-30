@@ -105,6 +105,21 @@ window.MimoAuth = (function () {
       write(KEYS.cart, items);
     },
 
+    add(item) {
+      if (!this.user()) return false;
+      const cart = this.cart();
+      const found = cart.find(
+        (i) => i.name === item.name && i.meta === item.meta && i.msg === item.msg
+      );
+      if (found) {
+        found.qty = (found.qty || 1) + (item.qty || 1);
+      } else {
+        cart.push({ ...item, qty: item.qty || 1 });
+      }
+      this.saveCart(cart);
+      return true;
+    },
+
     seedCart() {
       if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
     },
@@ -126,10 +141,39 @@ window.MimoAuth = (function () {
     welcome.textContent = welcome.textContent.replace(/Oi, [^.]+/, `Oi, ${first}`);
   }
 
+  // Área do Club exige conta: manda para o login e volta depois
+  if (document.querySelector('.club-area') && !user) {
+    location.replace('login.html?next=mimo-club-area.html');
+    return;
+  }
+
+  // Página de conta exige login
+  if (document.querySelector('.conta') && !user) {
+    location.replace('login.html?next=conta.html');
+    return;
+  }
+
   // Checkout exige conta: manda para o login e volta depois
   if (document.body.classList.contains('page-checkout') && !user) {
     location.replace('login.html?next=checkout.html');
     return;
+  }
+
+  // Mimo Club: logado vê convite para a área; deslogado vê o portão de entrada
+  const clubGate = document.querySelector('.club-gate');
+  if (clubGate) {
+    if (user) {
+      const first = user.name.trim().split(/\s+/)[0].replace(/[<>&]/g, '');
+      clubGate.innerHTML = `
+        <img src="assets/img/logo-simbolo.png" alt="Símbolo MIMO" class="club-gate__symbol">
+        <span class="club-gate__pill occasion">Você já é do Club</span>
+        <h2 class="display club-gate__title">Que bom ter você<br>por aqui, ${first}.</h2>
+        <p class="apoio club-gate__text">Seu saldo, seus resgates e suas conquistas estão te esperando.</p>
+        <a href="mimo-club-area.html" class="btn btn--primary">
+          Ver meu Mimo Club
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>`;
+    }
   }
 
   // Botão "Sair" da conta
@@ -310,6 +354,16 @@ window.MimoAuth = (function () {
     e.preventDefault();
     location.href = 'login.html?next=checkout.html';
   });
+
+  // API para outras telas (produto, criação) atualizarem o carrinho
+  window.MimoCart = {
+    open,
+    sync() {
+      items = window.MimoAuth.cart();
+      render();
+    },
+  };
+  document.addEventListener('mimo:cart-changed', window.MimoCart.sync);
 
   render();
 })();
