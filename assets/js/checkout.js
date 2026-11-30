@@ -33,6 +33,35 @@
     }
   };
 
+  // Contagem regressiva de 20s antes de liberar a confirmação do pedido
+  const confirmBtn = document.getElementById('ckConfirmBtn');
+  const countdownEl = document.getElementById('ckCountdown');
+  let countdownTimer = null;
+
+  const PAY_SECONDS = 20;
+
+  const startPayCountdown = () => {
+    if (!confirmBtn || !countdownEl) return;
+    clearInterval(countdownTimer);
+    let left = PAY_SECONDS;
+    confirmBtn.disabled = true;
+    countdownEl.hidden = false;
+
+    const tick = () => {
+      if (left <= 0) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        confirmBtn.disabled = false;
+        countdownEl.hidden = true;
+        return;
+      }
+      countdownEl.textContent = `Você poderá confirmar seu pedido em ${left} segundo${left === 1 ? '' : 's'}.`;
+      left -= 1;
+    };
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  };
+
   const goTo = (step) => {
     const idx = steps.indexOf(step);
     if (idx === -1) return;
@@ -43,6 +72,7 @@
       const num = el.querySelector('.ck-step-num');
       if (num) num.textContent = i < idx ? '✓' : String(i + 1).padStart(2, '0');
     });
+    if (step === 'pagamento') startPayCountdown();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (location.hash !== `#${step}`) {
       history.replaceState(null, '', `#${step}`);
