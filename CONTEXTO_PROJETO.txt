@@ -484,4 +484,72 @@ I) PENDÊNCIAS:
    - Links "#" restantes: ordenar produtos, "Meus pedidos/Dados e
      endereços" na conta, ajuda do rodapé, preço na filtro da loja.
    - Testar visualmente no celular as telas novas (checkout, club).
+
+--------------------------------------------------------------------------------
+J) ATUALIZAÇÃO 30/11/2026 — PASTA NOVA, BUGS E CONTA FUNCIONAL
+--------------------------------------------------------------------------------
+A) PROJETO MOVIDO:
+   - Pasta saiu do OneDrive (sync da escola) para
+     C:\Users\43313696848\Desktop\Site — subpastas: Código (site),
+     Imagens, Pet, Vídeos, WireFrame (vazia).
+   - GitHub inalterado: mimobrasiloficial/mimobrasil (branch main).
+     A cópia antiga no OneDrive ainda existe — pode ser apagada quando
+     confirmado que está tudo certo (cópia, não recorte: sem risco).
+
+B) BUG DA GALERIA "MOMENTOS COMPARTILHADOS" (index.html):
+   - imgs da .moments__gallery estouravam a largura da página no
+     desktop (falta de min-width:0 nos itens flex) — última foto
+     vazava ~370px para fora do layout.
+   - Fix: min-width:0 em .moments__gallery img; regra mobile de scroll
+     horizontal apontava para .photo-placeholder (classe morta) e foi
+     corrigida para img.
+
+C) LOGIN/CADASTRO FUNCIONAIS (NOVO — antes era só visual):
+   - window.MimoAuth em main.js: usuários em localStorage
+     (mimo_users), sessão (mimo_session), carrinho (mimo_cart).
+   - Conta demo: lia@mimo.com / mimo123 ("Lia Martins"). Cadastro
+     cria usuário real no localStorage e já loga.
+   - NOVO assets/js/acesso.js (login.html e cadastro.html): valida
+     credenciais, mostra .auth__error, respeita ?next= para voltar
+     à página de origem após entrar.
+   - "Sair" (conta.html, id="sairLink") desloga e limpa o carrinho.
+
+D) CARRINHO POR CONTA (antes era fixo com 2 itens fake):
+   - Itens saem de MimoAuth.cart() — vazio SEM login; ao entrar,
+     seedCart() popula os 2 itens demo (MimoAuth.DEMO_CART).
+   - Badge .header__cart-count agora é real (some quando 0).
+   - MimoAuth.add(item) soma quantidade de itens iguais; eventos
+     'mimo:cart-changed' + window.MimoCart.open() expostos p/ outras
+     telas atualizarem o drawer.
+   - produto.js e criacao.js: "Adicionar ao carrinho" grava item de
+     verdade (nome/foto/preço/mensagem); sem login → login.html?next=.
+
+E) ÁREAS PROTEGIDAS (exigem login, redirecionam p/ login?next=):
+   - checkout.html (body.page-checkout), .club-area
+     (mimo-club-area.html) e .conta (conta.html).
+   - mimo-club.html (.club-gate): logado vê card "Você já é do Club"
+     com botão p/ mimo-club-area; deslogado vê portão de entrada.
+
+F) DRAWER DO CARRINHO (ajuste de layout):
+   - Causa real da sobreposição: .site-header z-index:100 vs overlay
+     do carrinho z-index:90/drawer 95 → header renderizava POR CIMA
+     do painel. Overlay agora z-index:110.
+   - Estado vazio: .cart__empty flex:1 centraliza a mensagem na
+     vertical; .cart__fineprint margin-top:auto ancora no rodapé.
+   - .cart__empty[hidden]{display:none} p/ preservar o atributo.
+
+G) COMMITS DESTA SESSÃO (branch main):
+   - 44f5908  fix galeria momentos (desktop+mobile)
+   - d76525f  login/cadastro funcional + carrinho por conta
+   - 593d2e1  carrinho real nos botões + proteção club/conta
+   - 700ec14  z-index do drawer + estado vazio do carrinho
+
+H) NOTAS:
+   - Contas/carrinho vivem em localStorage (sem backend) — valem só
+     naquele navegador. Para persistência real seria preciso
+     Firebase/Supabase (avaliar com o grupo).
+   - Regra dos .txt mantida: fontes JS canônicos são assets/js/*.txt;
+     .js são gerados (.gitignore). acesso.txt criado nesta sessão.
+   - Pasta "Img visualização do processo/" segue não rastreada
+     (screenshot de referência do bug).
 ================================================================================
