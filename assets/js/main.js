@@ -77,6 +77,7 @@ window.MimoAuth = (function () {
       );
       if (!found) return null;
       localStorage.setItem(KEYS.session, found.email);
+      this.migrateLegacyCart();
       this.seedCart();
       return found;
     },
@@ -92,17 +93,34 @@ window.MimoAuth = (function () {
     },
 
     logout() {
+      // Só encerra a sessão — o carrinho da conta é preservado
+      // na chave própria do usuário (mimo_cart_<email>)
       localStorage.removeItem(KEYS.session);
-      localStorage.removeItem(KEYS.cart);
+    },
+
+    cartKey() {
+      const email = localStorage.getItem(KEYS.session);
+      return email ? `${KEYS.cart}_${email}` : null;
     },
 
     cart() {
       // Sem conta logada, o carrinho é sempre vazio
-      return this.user() ? read(KEYS.cart, []) : [];
+      const key = this.cartKey();
+      return key ? read(key, []) : [];
     },
 
     saveCart(items) {
-      write(KEYS.cart, items);
+      const key = this.cartKey();
+      if (key) write(key, items);
+    },
+
+    // Migra o antigo carrinho global (mimo_cart) para a conta logada
+    migrateLegacyCart() {
+      const legacy = read(KEYS.cart, null);
+      if (!legacy) return;
+      const key = this.cartKey();
+      if (key && !read(key, null)) write(key, legacy);
+      localStorage.removeItem(KEYS.cart);
     },
 
     add(item) {
@@ -121,9 +139,10 @@ window.MimoAuth = (function () {
     },
 
     seedCart() {
-      // Itens demo só aparecem no primeiro login — depois disso o
-      // carrinho reflete só o que o cliente adicionou/comprou
+      // Itens demo: só na primeira vez e apenas para a conta demo —
+      // nunca repõe produtos após compra ou esvaziamento manual
       if (localStorage.getItem(KEYS.seeded)) return;
+      if (this.user()?.email !== DEMO.email) return;
       localStorage.setItem(KEYS.seeded, '1');
       if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
     },
