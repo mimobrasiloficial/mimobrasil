@@ -135,7 +135,11 @@ window.MimoAuth = (function () {
   const user = window.MimoAuth.user();
 
   document.querySelectorAll('.header__account').forEach((a) => {
-    if (user) a.href = 'conta.html';
+    if (!user) return;
+    a.href = 'conta.html';
+    const label = a.querySelector('span');
+    const first = user.name?.trim().split(/\s+/)[0];
+    if (label && first) label.textContent = `Olá, ${first}`;
   });
 
   // Nome do cliente na página de conta
