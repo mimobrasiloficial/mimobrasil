@@ -492,6 +492,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .moments__gallery img {
   flex: 1;
+  min-width: 0;
   height: 290px;
   object-fit: cover;
   border-radius: var(--radius-card);
@@ -2903,7 +2904,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .moments__head { margin-bottom: 32px; }
   .moments__invite .display { font-size: 32px; }
   .moments__gallery { overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
-  .moments__gallery .photo-placeholder { flex: 0 0 78%; min-width: 240px; height: 240px; scroll-snap-align: start; }
+  .moments__gallery img { flex: 0 0 78%; min-width: 240px; height: 240px; scroll-snap-align: start; }
 
   .footer { margin-top: 64px; padding: 44px var(--margin-page) 28px; }
   .footer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
