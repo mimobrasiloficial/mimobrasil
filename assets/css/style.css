@@ -1151,7 +1151,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   justify-content: space-between;
   align-items: center;
   gap: 24px;
+  flex-wrap: wrap;
 }
+.pdp__reviews-head .btn { white-space: normal; text-align: center; }
 .pdp__reviews-note { font-size: 12px; color: rgba(82, 47, 30, 0.65); }
 .pdp__reviews-grid {
   display: grid;
@@ -2962,6 +2964,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 1280px) {
   .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .product, .product__media { width: 100%; }
+  .cria__layout { flex-direction: column; }
+  .cria__steps, .cria__preview { width: 100%; }
+  .cria__preview { position: static; }
 }
 @media (max-width: 1024px) {
   .hero { height: 72vh; min-height: 560px; }
@@ -3077,10 +3082,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .cart-drawer { width: 100%; padding: 24px 20px; }
   .cart__title { font-size: 30px; }
 
-  .club-hero { padding: 48px var(--margin-page); gap: 32px; }
+  .club-hero { padding: 48px var(--margin-page); gap: 32px; flex-direction: column; align-items: stretch; }
+  .club-hero__text { width: 100%; }
+  .club-hero__photo { width: 100%; }
   .club-hero__text .display { font-size: 44px; }
   .club-hero__photo { height: 260px; }
   .club-benefits, .club-area { padding-top: 48px; padding-bottom: 48px; }
+  .club-benefits__grid { flex-direction: column; gap: 32px; }
+  .club-earn__grid { flex-direction: column; gap: 24px; }
   .club-saldo__value { font-size: 48px; }
   .club-challenge__title { font-size: 34px; }
   .club-challenge__photo { height: 260px; }
@@ -3120,6 +3129,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Telas bem pequenas: esconde a lupa para o cabeçalho caber */
 @media (max-width: 480px) {
+  .club-rewards__head { flex-wrap: wrap; }
+  .club-reward__pill { white-space: normal; text-align: center; }
   .header__icon[aria-label="Buscar"] { display: none; }
   .header__actions { gap: 10px; }
   .site-header { padding: 0 16px; }
@@ -3132,7 +3143,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 640px) {
   .catalog__grid { grid-template-columns: 1fr; }
   .store-product__media { height: 240px; }
-  .club-rewards { grid-template-columns: 1fr; }
+  .club-rewards { grid-template-columns: minmax(0, 1fr); }
+  .club-reward { min-width: 0; }
   .club-reward__img { height: 190px; }
 }
 @media (max-width: 767px) {
