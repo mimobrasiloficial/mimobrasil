@@ -73,16 +73,73 @@
     });
   });
 
-  // Abas de pagamento (visual)
+  // Abas de pagamento: troca o painel exibido (cartão, Pix ou boleto)
+  const payPanels = [...document.querySelectorAll('[data-pay-panel]')];
   document.querySelectorAll('.ck-pay-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
+      const method = tab.dataset.pay;
       document.querySelectorAll('.ck-pay-tab').forEach((t) => {
         t.classList.remove('is-active');
         t.textContent = t.textContent.replace('✓ ', '');
       });
       tab.classList.add('is-active');
       tab.textContent = '✓ ' + tab.textContent;
+      payPanels.forEach((p) => {
+        p.hidden = p.dataset.payPanel !== method;
+      });
     });
+  });
+
+  // QR Code Pix demonstrativo: módulos pseudo-aleatórios + padrões de canto
+  const qrSvg = document.querySelector('[data-qr]');
+  if (qrSvg) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const inFinder = (x, y) =>
+      (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
+    for (let y = 0; y < 25; y++) {
+      for (let x = 0; x < 25; x++) {
+        if (inFinder(x, y)) continue;
+        if (Math.random() < 0.42) {
+          const rect = document.createElementNS(NS, 'rect');
+          rect.setAttribute('x', x + 0.08);
+          rect.setAttribute('y', y + 0.08);
+          rect.setAttribute('width', 0.84);
+          rect.setAttribute('height', 0.84);
+          rect.setAttribute('fill', '#2a1a12');
+          qrSvg.appendChild(rect);
+        }
+      }
+    }
+    // Três quadrados de posição (finder patterns)
+    [[0, 0], [17, 0], [0, 17]].forEach(([fx, fy]) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('fill', '#2a1a12');
+      [[0, 0, 7, 7], [1, 1, 5, 5], [2, 2, 3, 3]].forEach(([dx, dy, w, h]) => {
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', fx + dx + 0.08);
+        r.setAttribute('y', fy + dy + 0.08);
+        r.setAttribute('width', w - 0.16);
+        r.setAttribute('height', h - 0.16);
+        r.setAttribute('fill', w === 3 ? '#ffffff' : '#2a1a12');
+        g.appendChild(r);
+      });
+      qrSvg.appendChild(g);
+    });
+  }
+
+  // Botão "Copia e cola" do Pix (demonstração)
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const code = btn.closest('.ck-pix-copy').querySelector('.ck-pix-code').textContent;
+    const done = () => {
+      btn.textContent = 'Código copiado!';
+      setTimeout(() => (btn.textContent = 'Copia e cola'), 1600);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(done);
+    } else {
+      done();
+    }
   });
 
   window.addEventListener('hashchange', () => goTo(current()));

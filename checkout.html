@@ -212,12 +212,12 @@
         <p class="apoio ck-sub">Escolha como pagar. Seu presente já tem tudo para ser especial.</p>
 
         <div class="ck-pay-tabs">
-          <button type="button" class="ck-pay-tab is-active">✓ Cartão de crédito</button>
-          <button type="button" class="ck-pay-tab">Pix</button>
-          <button type="button" class="ck-pay-tab">Boleto</button>
+          <button type="button" class="ck-pay-tab is-active" data-pay="cartao">✓ Cartão de crédito</button>
+          <button type="button" class="ck-pay-tab" data-pay="pix">Pix</button>
+          <button type="button" class="ck-pay-tab" data-pay="boleto">Boleto</button>
         </div>
 
-        <div class="ck-card-box">
+        <div class="ck-card-box" data-pay-panel="cartao">
           <div class="ck-card-head">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
             <h3>Cartão de crédito</h3>
@@ -245,6 +245,57 @@
             <input class="auth__input" id="ck-parcelas" type="text" value="2x de R$ 63,40 sem juros">
           </div>
           <p class="ck-note">Dados de cartão fictícios. Nenhum pagamento é processado neste projeto.</p>
+        </div>
+
+        <!-- Pagamento via Pix (demonstrativo) -->
+        <div class="ck-card-box ck-pay-panel" data-pay-panel="pix" hidden>
+          <div class="ck-card-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 8l8 5 8-5-8-5Z"/><path d="m4 13 8 5 8-5"/></svg>
+            <h3>Pix</h3>
+          </div>
+          <div class="ck-pix-body">
+            <svg class="ck-qr" data-qr viewBox="0 0 25 25" role="img" aria-label="QR Code Pix demonstrativo"></svg>
+            <div class="ck-pix-info">
+              <p class="ck-pix-key">Chave Pix demonstrativa<br><strong>pix@mimo.com.br</strong></p>
+              <div class="ck-pix-copy">
+                <code class="ck-pix-code">00020126580014br.gov.bcb.pix0136mimo-pagamento-demo@...?0006304ABCD</code>
+                <button type="button" class="ck-pix-btn" data-copy>Copia e cola</button>
+              </div>
+              <p class="ck-note">Pix ilustrativo. Nenhuma transação real é realizada neste projeto.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagamento via Boleto (demonstrativo) -->
+        <div class="ck-card-box ck-pay-panel" data-pay-panel="boleto" hidden>
+          <div class="ck-card-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+            <h3>Boleto bancário</h3>
+          </div>
+          <div class="ck-boleto">
+            <div class="ck-boleto-top">
+              <div>
+                <p class="ck-boleto-bank">Banco MIMO · Convênio 000123</p>
+                <p class="ck-boleto-beneficiario">Beneficiário: MIMO Chocolates LTDA</p>
+              </div>
+              <div class="ck-boleto-amount">
+                <span class="ck-boleto-amount-label">Valor do documento</span>
+                <strong>R$ 126,80</strong>
+              </div>
+            </div>
+            <svg class="ck-barcode" viewBox="0 0 200 40" preserveAspectRatio="none" aria-label="Código de barras fictício">
+              <rect width="200" height="40" fill="#fff"/>
+              <g fill="#1c0f08">
+                <rect x="4" y="6" width="2" height="28"/><rect x="9" y="6" width="1" height="28"/><rect x="13" y="6" width="3" height="28"/><rect x="19" y="6" width="1" height="28"/><rect x="23" y="6" width="2" height="28"/><rect x="28" y="6" width="1" height="28"/><rect x="32" y="6" width="2" height="28"/><rect x="37" y="6" width="3" height="28"/><rect x="43" y="6" width="1" height="28"/><rect x="47" y="6" width="2" height="28"/><rect x="52" y="6" width="1" height="28"/><rect x="56" y="6" width="3" height="28"/><rect x="62" y="6" width="1" height="28"/><rect x="66" y="6" width="2" height="28"/><rect x="71" y="6" width="1" height="28"/><rect x="75" y="6" width="3" height="28"/><rect x="81" y="6" width="1" height="28"/><rect x="85" y="6" width="2" height="28"/><rect x="90" y="6" width="1" height="28"/><rect x="94" y="6" width="3" height="28"/><rect x="100" y="6" width="1" height="28"/><rect x="104" y="6" width="2" height="28"/><rect x="109" y="6" width="1" height="28"/><rect x="113" y="6" width="3" height="28"/><rect x="119" y="6" width="1" height="28"/><rect x="123" y="6" width="2" height="28"/><rect x="128" y="6" width="1" height="28"/><rect x="132" y="6" width="3" height="28"/><rect x="138" y="6" width="1" height="28"/><rect x="142" y="6" width="2" height="28"/><rect x="147" y="6" width="1" height="28"/><rect x="151" y="6" width="3" height="28"/><rect x="157" y="6" width="1" height="28"/><rect x="161" y="6" width="2" height="28"/><rect x="166" y="6" width="1" height="28"/><rect x="170" y="6" width="3" height="28"/><rect x="176" y="6" width="1" height="28"/><rect x="180" y="6" width="2" height="28"/><rect x="185" y="6" width="1" height="28"/><rect x="189" y="6" width="3" height="28"/>
+              </g>
+            </svg>
+            <p class="ck-boleto-linha">Linha digitável: 00190.00009 01234.567890 12345.678901 1 12340000012680</p>
+            <div class="ck-boleto-foot">
+              <span>Vencimento ilustrativo: 09/12/2026</span>
+              <span>Compensação: até 3 dias úteis</span>
+            </div>
+          </div>
+          <p class="ck-note">Boleto meramente ilustrativo. Não utilize para pagamento real.</p>
         </div>
 
         <div class="ck-dest-box">

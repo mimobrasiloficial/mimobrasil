@@ -2626,6 +2626,93 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ck-card-head { display: flex; gap: 12px; align-items: center; }
 .ck-card-head svg { width: 22px; height: 22px; color: var(--color-marrom); flex-shrink: 0; }
 .ck-card-head h3 { font-size: 28px; letter-spacing: -0.8px; }
+
+/* Painéis de pagamento alternativos (Pix / Boleto) */
+[data-pay-panel][hidden] { display: none; }
+.ck-pix-body {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.ck-qr {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  border: 1px solid rgba(203, 159, 119, 0.44);
+  border-radius: 16px;
+  background: #fff;
+  padding: 10px;
+}
+.ck-pix-info { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 14px; }
+.ck-pix-key { font-size: 12px; line-height: 1.6; }
+.ck-pix-key strong { font-weight: 600; }
+.ck-pix-copy { display: flex; flex-direction: column; gap: 10px; }
+.ck-pix-code {
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  word-break: break-all;
+  background: var(--color-bege);
+  border: 1px solid rgba(203, 159, 119, 0.44);
+  border-radius: 12px;
+  padding: 12px;
+}
+.ck-pix-btn {
+  align-self: flex-start;
+  border: 1px solid var(--color-dourado);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--color-marrom);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.ck-pix-btn:hover { background: var(--color-marrom); color: var(--color-creme); }
+.ck-boleto {
+  border: 1px solid rgba(203, 159, 119, 0.44);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fffdf8;
+}
+.ck-boleto-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ck-boleto-bank { font-size: 13px; font-weight: 600; }
+.ck-boleto-beneficiario { font-size: 11px; line-height: 1.6; }
+.ck-boleto-amount { text-align: right; }
+.ck-boleto-amount-label { display: block; font-size: 10px; }
+.ck-boleto-amount strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
+.ck-barcode {
+  width: 100%;
+  height: 56px;
+  border: 1px solid rgba(203, 159, 119, 0.44);
+  border-radius: 8px;
+}
+.ck-boleto-linha {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+.ck-boleto-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 10px;
+}
 .ck-dest-box {
   background: var(--color-bege); border-radius: 24px; padding: 24px;
   display: flex; flex-direction: column; gap: 14px;
