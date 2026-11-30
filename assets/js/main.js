@@ -21,15 +21,12 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
   console.info('Hero: vídeo ainda não configurado.');
 });
 
-// Carrinho lateral (drawer) — montado via JS para valer em todas as páginas
-(function () {
-  const cartBtn = document.querySelector('.header__cart');
-  if (!cartBtn) return;
+// ===== Conta e carrinho (persistidos no navegador — modo demonstração) =====
+window.MimoAuth = (function () {
+  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart' };
+  const DEMO = { name: 'Lia Martins', email: 'lia@mimo.com', senha: 'mimo123' };
 
-  const brl = (v) =>
-    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-  const items = [
+  const DEMO_CART = [
     {
       img: 'assets/img/cart-item-1.jpg',
       alt: 'Caixa Mimo Personalizável',
@@ -50,8 +47,112 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
     },
   ];
 
-  const itemHTML = (it) => `
-    <div class="cart__item" data-price="${it.price}">
+  const read = (key, fallback) => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+  const users = () => {
+    const list = read(KEYS.users, []);
+    if (!list.some((u) => u.email === DEMO.email)) list.push({ ...DEMO });
+    return list;
+  };
+
+  return {
+    DEMO_CART,
+
+    user() {
+      const email = localStorage.getItem(KEYS.session);
+      if (!email) return null;
+      return users().find((u) => u.email === email) || null;
+    },
+
+    login(email, senha) {
+      const found = users().find(
+        (u) => u.email === email && u.senha === senha
+      );
+      if (!found) return null;
+      localStorage.setItem(KEYS.session, found.email);
+      this.seedCart();
+      return found;
+    },
+
+    register({ name, email, senha }) {
+      const list = users();
+      if (list.some((u) => u.email === email)) return 'email';
+      list.push({ name, email, senha });
+      write(KEYS.users, list);
+      localStorage.setItem(KEYS.session, email);
+      this.seedCart();
+      return 'ok';
+    },
+
+    logout() {
+      localStorage.removeItem(KEYS.session);
+      localStorage.removeItem(KEYS.cart);
+    },
+
+    cart() {
+      // Sem conta logada, o carrinho é sempre vazio
+      return this.user() ? read(KEYS.cart, []) : [];
+    },
+
+    saveCart(items) {
+      write(KEYS.cart, items);
+    },
+
+    seedCart() {
+      if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
+    },
+  };
+})();
+
+// Estado da conta refletido no header e nas páginas
+(function () {
+  const user = window.MimoAuth.user();
+
+  document.querySelectorAll('.header__account').forEach((a) => {
+    if (user) a.href = 'conta.html';
+  });
+
+  // Nome do cliente na página de conta
+  const welcome = document.querySelector('.conta__welcome-title');
+  if (user && welcome) {
+    const first = user.name.trim().split(/\s+/)[0];
+    welcome.textContent = welcome.textContent.replace(/Oi, [^.]+/, `Oi, ${first}`);
+  }
+
+  // Checkout exige conta: manda para o login e volta depois
+  if (document.body.classList.contains('page-checkout') && !user) {
+    location.replace('login.html?next=checkout.html');
+    return;
+  }
+
+  // Botão "Sair" da conta
+  const sair = document.getElementById('sairLink');
+  sair?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.MimoAuth.logout();
+    location.href = 'login.html';
+  });
+})();
+
+// Carrinho lateral (drawer) — itens vêm da conta logada (localStorage)
+(function () {
+  const cartBtn = document.querySelector('.header__cart');
+  if (!cartBtn) return;
+
+  const brl = (v) =>
+    v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  let items = window.MimoAuth.cart();
+
+  const itemHTML = (it, idx) => `
+    <div class="cart__item" data-idx="${idx}" data-price="${it.price}">
       <div class="cart__item-top">
         <div class="cart__item-img"><img src="${it.img}" alt="${it.alt}"></div>
         <div class="cart__item-details">
@@ -77,19 +178,19 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
   overlay.innerHTML = `
     <aside class="cart-drawer" role="dialog" aria-label="Seu carrinho">
       <div class="cart__head">
-        <h2 class="cart__title">Seu carrinho (<span class="cart__count">2</span>)</h2>
+        <h2 class="cart__title">Seu carrinho (<span class="cart__count">0</span>)</h2>
         <button type="button" class="cart__close" aria-label="Fechar carrinho">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       <p class="cart__sub">Tem carinho esperando para chegar.</p>
       <hr class="cart__divider">
-      <div class="cart__items">${items.map(itemHTML).join('')}</div>
+      <div class="cart__items"></div>
       <p class="cart__empty" hidden>Seu carrinho está vazio. Que tal montar um Mimo?</p>
       <div class="cart__totals">
         <div class="cart__subtotal">
           <span class="cart__subtotal-label">Subtotal</span>
-          <span class="cart__subtotal-value cart__subtotal-val">${brl(114.8)}</span>
+          <span class="cart__subtotal-value cart__subtotal-val">${brl(0)}</span>
         </div>
         <div class="cart__notes">
           <p>Frete calculado na próxima etapa.</p>
@@ -98,7 +199,7 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
       </div>
       <div class="cart__club">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z"/></svg>
-        <p>Este pedido rende <strong class="cart__club-points">57</strong> Mimos no seu Club.</p>
+        <p>Este pedido rende <strong class="cart__club-points">0</strong> Mimos no seu Club.</p>
       </div>
       <div class="cart__actions">
         <a href="checkout.html" class="btn btn--primary">
@@ -124,7 +225,18 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
   const clubEl = overlay.querySelector('.cart__club');
   const actionsEl = overlay.querySelector('.cart__actions');
 
+  const badgeEls = [...document.querySelectorAll('.header__cart-count')];
+
+  const render = () => {
+    itemsEl.innerHTML = items.map(itemHTML).join('');
+    refresh();
+  };
+
+  const persist = () => window.MimoAuth.saveCart(items);
+
   const open = () => {
+    items = window.MimoAuth.cart();
+    render();
     overlay.classList.add('is-open');
     drawer.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -162,6 +274,10 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
     countEl.textContent = count;
     subtotalEl.textContent = brl(total);
     pointsEl.textContent = Math.round(total / 2);
+    badgeEls.forEach((b) => {
+      b.textContent = count;
+      b.style.display = count ? '' : 'none';
+    });
     const empty = nodes.length === 0;
     emptyEl.hidden = !empty;
     [totalsEl, clubEl, actionsEl].forEach((el) => (el.style.display = empty ? 'none' : ''));
@@ -170,26 +286,32 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
   itemsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    const item = btn.closest('.cart__item');
-    const qtyEl = item.querySelector('.cart__qty-value');
+    const node = btn.closest('.cart__item');
+    const idx = parseInt(node.dataset.idx, 10);
+    const qtyEl = node.querySelector('.cart__qty-value');
     let qty = parseInt(qtyEl.textContent, 10) || 1;
 
     if (btn.dataset.act === 'inc') qty += 1;
     if (btn.dataset.act === 'dec') qty = Math.max(0, qty - 1);
     if (btn.classList.contains('cart__remove')) {
-      item.remove();
-      refresh();
-      return;
-    }
-    if (qty === 0) {
-      item.remove();
+      items.splice(idx, 1);
+    } else if (qty === 0) {
+      items.splice(idx, 1);
     } else {
-      qtyEl.textContent = qty;
+      items[idx].qty = qty;
     }
-    refresh();
+    persist();
+    render();
   });
 
-  refresh();
+  // Finalizar compra exige login — leva para a tela de acesso e volta ao checkout
+  overlay.querySelector('.cart__actions a[href="checkout.html"]')?.addEventListener('click', (e) => {
+    if (window.MimoAuth.user()) return;
+    e.preventDefault();
+    location.href = 'login.html?next=checkout.html';
+  });
+
+  render();
 })();
 
 // Loja — filtros de ocasião, categoria e sabor

@@ -1661,6 +1661,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .auth__form-note { font-size: 10px; line-height: 1.6; }
 .auth__alt { font-size: 12px; line-height: 1.6; }
 .auth__alt--sm { font-size: 13px; }
+.auth__error {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a33b2e;
+  margin: 4px 0 0;
+}
 
 /* Acesso — responsivo */
 @media (max-width: 1280px) {
