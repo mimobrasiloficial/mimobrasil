@@ -3164,3 +3164,79 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .fav__hint { white-space: normal; }
   .auth__prefs { flex-wrap: wrap; }
 }
+
+/* ============================================================
+   Mimo — pet interativo
+   Script do pet: assets/js/pet-mimo.js (não editar)
+   Botão + convite: assets/js/mimo-pet-toggle.js
+   Camadas: cabeçalho 100 e carrinho/overlay 110 ficam POR CIMA do Mimo (90);
+   botão do pet 92; convite 120 (acima de tudo).
+   ============================================================ */
+#pet-mimo {
+  z-index: 90 !important;
+  width: clamp(150px, 24vmin, 240px) !important;
+  /* a caixa do pet não bloqueia a página; só o desenho recebe toque/clique */
+  pointer-events: none !important;
+}
+html.mimo-pet-off #pet-mimo { display: none !important; }
+
+.mimo-pet-toggle {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 92;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 12px;
+  border: 1.5px solid var(--color-dourado);
+  border-radius: 999px;
+  background: var(--color-creme);
+  color: var(--color-marrom);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mimo-pet-toggle:hover { background: var(--color-bege); transform: translateY(-2px); }
+.mimo-pet-toggle:focus-visible { outline: 2px solid var(--color-marrom); outline-offset: 3px; }
+.mimo-pet-toggle svg { width: 22px; height: 22px; flex-shrink: 0; }
+.mimo-pet-toggle[aria-pressed="true"] { background: var(--color-bege); }
+
+.mimo-pet-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(82, 47, 30, 0.4);
+}
+.mimo-pet-modal[hidden] { display: none; }
+.mimo-pet-modal__box {
+  width: min(440px, 100%);
+  padding: 40px 36px 36px;
+  border-radius: 32px;
+  background: var(--color-creme);
+  box-shadow: 0 8px 32px rgba(82, 47, 30, 0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mimo-pet-modal__title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--color-marrom);
+}
+.mimo-pet-modal__text { font-size: 14px; line-height: 1.6; color: var(--color-marrom); opacity: 0.85; }
+.mimo-pet-modal__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.mimo-pet-modal__actions .btn { width: 100%; justify-content: center; }
