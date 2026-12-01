@@ -17,7 +17,7 @@ fileKey: `hOYTA6wFixdgxlNrEONDNE` · Página: `0:1` ("Page 1") · 19 frames de 1
 inicio, loja, produto (Bombons), criacao, sobre, carrinho, checkout (Dados),
 login, favoritos, conta, club (Seu carinho rende), club_convite, cadastro
 
-## Telas SEM preview (pendente — rate limit do plano Starter)
+## Telas SEM preview (pendente)
 
 - Checkout • Entrega (`9:43001`)
 - Checkout • Pagamento (`9:43179`)
@@ -27,11 +27,9 @@ login, favoritos, conta, club (Seu carinho rende), club_convite, cadastro
 
 ## Assets
 
-Todas as imagens são raster fills (JPEG/PNG) extraíveis via `download_assets`;
-ícones são SVG extraíveis. URLs de asset são temporárias — serão baixadas
-por tela durante a implementação via `get_design_channels`/`download_assets`
-(que geram URLs novas a cada chamada). Estimativa: ~70–110 imagens únicas
-(compartilhadas entre telas) + ~15 SVGs de ícones + logo.
+Todas as imagens são raster fills (JPEG/PNG) exportáveis do Figma; ícones são SVG.
+As URLs de asset do Figma são temporárias — baixar por tela durante a implementação.
+Estimativa: ~70–110 imagens únicas (compartilhadas entre telas) + ~15 SVGs de ícones + logo.
 
 ## Design tokens identificados
 

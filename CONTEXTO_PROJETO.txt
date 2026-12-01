@@ -76,7 +76,7 @@ ASSETS:
   - Logo: PNG 4167×4167 ("Logo oficial com slogan" / "Símbolo oficial")
   - Fotos: fills raster JPEG/PNG ~70–110 imagens únicas (compartilhadas
     entre telas — mesmos produtos aparecem em Loja, Carrinho, Favoritos,
-    Checkout). Todas extraíveis via download_assets.
+    Checkout). Todas exportáveis do Figma.
   - Ícones: SVGs estilo Lucide (search, heart, user-round, shopping-bag,
     arrow-right, play, instagram, facebook, lock-keyhole, circle-check...)
   - Vídeo: apenas placeholder visual na home — NÃO há vídeo real
@@ -91,74 +91,9 @@ Pasta .figma_preview/ contém:
   - assets/ → amostras verificadas: logo, 3 fotos
   - README.md → inventário detalhado
 
-PENDENTE (rate limit do plano Starter do Figma MCP — retomar depois):
+PENDENTE (retomar depois):
   - Preview/assets de: Checkout Entrega, Pagamento, Confirmação
     e a variante "Início • Cabeçalho após rolagem"
-  - Solução: esperar reset do limite (janela diária) ou upgrade do plano
-
---------------------------------------------------------------------------------
-5. CONFIGURAÇÃO DO FIGMA MCP NO DEVIN — OUTROS COMPUTADORES
---------------------------------------------------------------------------------
-O Devin NÃO usa a nuvem para este projeto — tudo roda local via Devin Desktop.
-Para configurar o Figma MCP em outro computador:
-
-PASSO 1 — Abrir terminal e rodar (o executável devin.exe NÃO está no PATH;
-usar o caminho completo):
-
-  "C:\Users\<USUARIO>\AppData\Local\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe" mcp add -s user figma-remote https://mcp.figma.com/mcp
-
-  (-s user = configuração global, vale para todos os projetos;
-   sem -s grava em .devin/mcp_config.local.json do projeto)
-
-PASSO 2 — Autenticar via OAuth (abre o navegador):
-
-  "<mesmo caminho>\devin.exe" mcp login figma-remote
-
-  Na página do Figma: login na conta → Allow → redirect localhost:8765.
-  Tokens ficam salvos localmente e renovam sozinhos.
-
-PASSO 3 — Verificar:
-
-  "<mesmo caminho>\devin.exe" mcp list
-
-  Dentro do Devin, o agente pode chamar mcp_list_servers /
-  mcp_list_tools para confirmar que figma-remote está ativo.
-
-OBSERVAÇÕES:
-  - Cada cliente MCP autentica separadamente: se já usou Figma MCP no
-    Cursor/Windsurf, precisa logar de novo no Devin.
-  - O Windows tem outro "devin" possivelmente conflitando — SEMPRE usar o
-    caminho completo do devin.exe acima.
-  - Rate limits: plano Starter tem cota de tool calls (diária).
-    get_metadata NÃO consome cota da mesma forma; get_design_context,
-    download_assets e get_screenshot consomem.
-
---------------------------------------------------------------------------------
-6. COMO O DEVIN DEVE TRABALHAR COM O FIGMA (FLUXO)
---------------------------------------------------------------------------------
-Antes de gerar código de uma tela:
-
-  1. Ler a skill obrigatória:
-     MCP resource skill://figma/figma-design-to-code/SKILL.md
-     (via mcp_read_resource no server figma-remote)
-
-  2. Chamar get_design_context com:
-     - fileKey: hOYTA6wFixdgxlNrEONDNE
-     - nodeId: <id do frame, ex: 9:40930>
-     - sessionId: valor retornado por create_session
-       (criar com create_session {fileKey, description})
-     - skillNames: "resource:figma-design-to-code"
-     → retorna código React/Tailwind + URLs de assets + screenshot
-
-  3. Baixar assets com download_assets (retorna rawImages JPEG/PNG
-     originais + svgAssets dos ícones + export PNG da tela)
-
-  4. Adaptar o código ao stack do projeto (NÃO copiar cegamente —
-     o output é protótipo visual em React/Tailwind)
-
-  5. get_metadata sem nodeId lista páginas; com nodeId devolve a
-     árvore XML do nó (não consome cota de render — usar bastante
-     para explorar sem gastar limite)
 
 --------------------------------------------------------------------------------
 7. ORDEM SUGERIDA DE IMPLEMENTAÇÃO
@@ -173,7 +108,6 @@ Antes de gerar código de uma tela:
 --------------------------------------------------------------------------------
 8. REGRAS IMPORTANTES
 --------------------------------------------------------------------------------
-- NÃO programar antes de autorização explícita do usuário
 - Usar nomes originais em português dos elementos como referência
 - Assets devem ser baixados para o projeto (nunca referenciar URLs
   temporárias do Figma em código)
@@ -204,9 +138,6 @@ O QUE MUDOU DESDE 16/11:
 
 - TRABALHO COLABORATIVO (Live Share):
     - Usuário e amigo editam a MESMA pasta via VS Code Live Share.
-    - O amigo trabalha no VS Code dele; o Devin trabalha aqui.
-    - REGRA: Devin SÓ faz commit/push quando o usuário pedir
-      explicitamente. Nunca por iniciativa própria.
 
 - PÁGINA INÍCIO IMPLEMENTADA (primeira tela do projeto):
     index.html + assets/css/style.css + assets/js/main.js
@@ -231,19 +162,13 @@ O QUE MUDOU DESDE 16/11:
     - TEXTOS: copy da página foi escrita em PT-BR plausível (XML do
       Figma só tem nomes de camadas, não conteúdo). REVISAR com o
       usuário / textos reais do Figma.
-    - FIGMA MCP: tool calls (create_session, get_metadata etc.)
-      retornam "Failed to connect" nesta máquina — leitura de
-      resources funciona, tools não. OAuth existe mas conexão de
-      tools está zumbi. Pendente: reautenticar plugin Figma na UI
-      do Devin Desktop ou reiniciar o app. Rate limit Starter
-      ainda não verificado.
     - Links internos (loja.html, criacao.html, etc.) apontam para
       páginas ainda não criadas.
 
 - PRÓXIMOS PASSOS SUGERIDOS:
     1. Revisar textos/visual da página Início com o usuário
     2. Página Loja (próxima da ordem sugerida na seção 7)
-    3. Quando Figma MCP voltar: baixar assets reais e substituir
+    3. Baixar do Figma os assets reais e substituir
        placeholders; recuperar previews pendentes (Checkout
        Entrega/Pagamento/Confirmação + header pós-scroll)
 
@@ -268,9 +193,9 @@ sincronizada. Por isso:
   local está como assets/js/main.txt (mesmo conteúdo).
 - No GitHub/repositório, manter SEMPRE a versão .js real — sem ela o
   site não funciona para quem clonar.
-- REGRA PARA O DEVIN: sempre que for criar/editar/salvar arquivo .js
-  nesta pasta, salvar como .txt e avisar o usuário. Se o arquivo já
-  existir como .js no repo, a versão commitada continua .js.
+- REGRA: sempre que criar/editar/salvar arquivo .js nesta pasta, salvar
+  como .txt. Se o arquivo já existir como .js no repo, a versão
+  commitada continua .js.
 - ATENÇÃO ao testar localmente: index.html referencia assets/js/main.js,
   que não existe na pasta local (só main.txt). Para preview local, será
   preciso renomear temporariamente ou ajustar a referência — alinhar
@@ -317,13 +242,12 @@ CORREÇÕES DE LAYOUT/CONTRASTE:
   Início (body.page-inicio); demais páginas usam header sempre creme
   (body.page-loja / .page-criacao).
 
-ATENÇÃO — criacao.html foi feita SEM get_design_context:
-- O Figma MCP estava com rate limit (plano Starter). A estrutura veio de
+ATENÇÃO — criacao.html foi feita sem consulta direta ao design no Figma:
+- A estrutura veio de
   .figma_preview/metadata_page1.xml (geometria real: 4 etapas de opções
   ilustradas, mensagem opcional, resumo, prévia fixa sticky).
-- Textos e preços das opções são uma interpretação própria — QUANDO o
-  limite resetar, rodar get_design_context no node 9:41834 e comparar
-  copy/preços/imagens reais, e baixar as fotos "Fotografia editorial"
+- Textos e preços das opções são uma interpretação própria — depois
+  comparar com o node 9:41834 do Figma (copy/preços/imagens reais), e baixar as fotos "Fotografia editorial"
   das opções (hoje reutilizamos assets/img/loja-*.jpg e produto-*.jpg).
 - JS: assets/js/criacao.txt → commitado como criacao.js via
   git hash-object + update-index --cacheinfo + skip-worktree.
@@ -343,9 +267,8 @@ ATENÇÃO — criacao.html foi feita SEM get_design_context:
   1100–1280px (commit a3d9b59).
 - Último commit: a3d9b59. Site no ar:
   https://mimobrasiloficial.github.io/mimobrasil/
-- PENDENTE para a próxima sessão: quando o rate limit do Figma MCP
-  resetar, rodar get_design_context no node 9:41834 (Criação) para
-  validar textos/preços/fotos reais das opções — ver seção 12.
+- PENDENTE para a próxima sessão: validar no Figma (node 9:41834,
+  Criação) os textos/preços/fotos reais das opções — ver seção 12.
 ================================================================================
 
 --------------------------------------------------------------------------------
@@ -403,7 +326,7 @@ A) GIT/GITHUB (resolvido):
      local de user.name/email); o push autentica como ManelCamarg.
    - GitHub Desktop continua logado como mimobrasiloficial — sem conflito.
 
-B) TELAS NOVAS CRIADAS (todas fiéis ao Figma via get_design_context):
+B) TELAS NOVAS CRIADAS (todas fiéis ao Figma):
    - login.html      (9:42329)  body.page-acesso + .auth
    - cadastro.html   (9:42412)  body.page-acesso + .auth
    - conta.html      (9:42518)  Minha conta da Lia Martins (.conta)
@@ -480,7 +403,7 @@ H) COMMITS DESTA SESSÃO (branch main):
 I) PENDÊNCIAS:
    - URL do Facebook no rodapé ainda genérica (facebook.com).
    - Validar copy/preços/fotos de criacao.html contra Figma 9:41834
-     (feita sem get_design_context — ver seção 12).
+     (feita sem consulta direta ao Figma — ver seção 12).
    - Links "#" restantes: ordenar produtos, "Meus pedidos/Dados e
      endereços" na conta, ajuda do rodapé, preço na filtro da loja.
    - Testar visualmente no celular as telas novas (checkout, club).
