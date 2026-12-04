@@ -104,7 +104,7 @@ if(Math.abs(tilt)>.3){tilt*=.8;svg.style.transform=`rotate(${tilt}deg)`}else if(
 const fo=feetOff(),feet=py+fo;
 if(state==='caindo'){vy+=G*dt;const f=floorBelow(feet);
 if(feet+vy*dt>=f){py=ty=f-fo;place();land(vy)}else{py+=vy*dt;place()}}
-else if(state==='parado'||state==='bravo'||state==='feliz'){if(floorBelow(feet)-feet>1)fall()}}
+else if(state==='parado'||state==='bravo'||state==='feliz'){const f=floorBelow(feet);if(f-feet>1)fall();else if(feet-f>8){py=f-fo;place()}}}
 requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function flyStart(){if(!down||down.fly||down.b!==0)return;clearTimeout(holdT);clearTimeout(back);
