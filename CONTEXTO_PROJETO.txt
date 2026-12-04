@@ -476,3 +476,78 @@ H) NOTAS:
    - Pasta "Img visualização do processo/" segue não rastreada
      (screenshot de referência do bug).
 ================================================================================
+
+--------------------------------------------------------------------------------
+15. ATUALIZAÇÃO — 03/12/2026: PLATAFORMAS DO PET, CONTA E BUG DO MIMO
+--------------------------------------------------------------------------------
+
+A) PLATAFORMAS DO PET (data-plataforma) AMPLIADAS:
+   - O pet (pet-mimo.js) tem gravidade: cai até o chão da tela, mas
+     elementos com atributo data-plataforma viram "chão" — o pet fica
+     EM PÉ sobre eles (floorBelow() pega a borda superior do elemento
+     abaixo dos pés do pet). z-index do pet = 90 (style.css sobrescreve
+     o 9999 do script; header 100 e carrinho 110 ficam acima).
+   - Adicionado data-plataforma nesta sessão nas caixas que faltavam:
+     checkout.html (ck-account, ck-saved-address, ck-ship-option ×2,
+     ck-card-box ×3, ck-dest-box, ck-order-status, ck-club-earn,
+     ck-resumo), criacao.html (cria__option ×17 + cria__preview-card),
+     login/cadastro (auth__aside), mimo-club-area (club-challenge,
+     club-history), favoritos (fav__cta), index (4 imgs da galeria
+     moments), produto*.html (pdp__review ×2 + store-product ×3 em
+     cada), sobre (sobre__photo, sobre__personal-photo,
+     sobre__question ×3).
+   - Critério usado: só elementos que são VISUALMENTE caixas (fundo/
+     borda/radius). Textos corridos, linhas de tabela e filtros sem
+     fundo ficaram de fora para o pet não "flutuar" sobre áreas sem
+     definição.
+   - Elementos com hidden/display:none retornam rect zerado e são
+     ignorados pela física — seguro usar em painéis ocultos.
+
+B) CARRINHO DEMO REMOVIDO:
+   - main.js: eliminado DEMO_CART, KEYS.seeded e seedCart() — o login
+     da conta demo (lia@mimo.com) não semeia mais 2 itens fictícios.
+   - LIMPEZA ÚNICA incluída no código: na primeira carga, se o
+     carrinho da Lia contém EXATAMENTE os 2 itens demo intactos
+     (name+msg conferem), ele é esvaziado (flag mimo_cleanup_v1).
+     Carrinhos já existentes com itens demo são limpos sozinhos.
+   - Carrinho continua por conta: mimo_cart_<email> no localStorage.
+
+C) NOME DO USUÁRIO LOGADO (era "Lia Martins" fixo no HTML):
+   - conta.html: novos data-attrs data-conta-nome / data-conta-email /
+     data-conta-endereco → JS preenche com MimoAuth.user().
+   - checkout.html: data-ck-account, data-ck-saved, data-ck-dest-line,
+     data-ck-entrega + IDs ck-nome/ck-email/ck-dest preenchidos;
+     .ck-sub, .ck-done-title e .ck-done-email atualizados via JS.
+   - Assinatura "Com carinho, Lia" em .conta__creation-note e
+     .ck-ri-msg é trocada pelo primeiro nome do usuário logado.
+   - mimo-club-area: .club-area__welcome-title usa "Oi, {nome}".
+   - Sanitização: nomes passam por replace(/[<>&]/g,'') antes de
+     innerHTML. Header e conta__welcome-title já eram dinâmicos.
+   - CONTAS SEGUEM SÓ NO DISPOSITIVO (localStorage): sem backend,
+     não sincroniza PC/celular. Usuário optou por manter assim
+     (backend Supabase/Firebase fica para o futuro).
+
+D) BUG DO PET QUE NÃO REAPARECIA (corrigido em pet-mimo.js):
+   - Causa: desligar o pet ENQUANTO ele caía → land() calcula py com
+     feetOff()=0 (elemento display:none tem largura 0) → pet "pousa"
+     ~feetOff px abaixo do chão real. Ao religar, a checagem de solo
+     só testava floorBelow(feet)-feet>1 (chão ACIMA dos pés) — com o
+     pet enterrado, a condição nunca dispara e ele fica invisível.
+   - Fix (linha ~107, função loop): no estado parado/bravo/feliz,
+     se feet-f>8 (pés abaixo do chão) → py=f-fo;place() reposiciona.
+   - ATENÇÃO: pet-mimo.js é gerado a partir do SVG — se for
+     regenerado, reaplicar essa linha.
+
+E) VERIFICAÇÃO RESPONSIVA (03/12):
+   - Scan automatizado (Playwright) em todas as 15 páginas a 390px e
+     768px: ZERO overflow horizontal. Itens fora da tela são
+     intencionais (drawer do carrinho, galeria moments com scroll,
+     pills de ocasião, club-history com overflow-x).
+   - screenshots de teste ficaram em .shots/ (pasta apagada, não
+     versionar).
+
+F) COMMITS DESTA SESSÃO (branch main):
+   - 5be0288  plataformas do pet ampliadas
+   - 77419ab  carrinho demo removido + nome do usuário logado
+   - 9071212  fix pet não reaparecia ao religar caindo
+================================================================================
