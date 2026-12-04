@@ -46,7 +46,7 @@ ALL.forEach(f=>{[f.o,f.p,f.b].forEach(i=>$(i).style.transition='opacity .22s');
 f.fx.forEach(i=>{const e=$(i);e.style.transition='opacity .22s,transform .4s cubic-bezier(.3,1.7,.5,1)';e.style.transformBox='fill-box';e.style.transformOrigin='center'})});
 
 let state='parado',cur=F.parado,tk=0,back,down=null,holdT,tt,tilt=0,hap=null,fl=[],raf=0;
-let px=0,py=0,tx=0,ty=0,ox=0,oy=0,lx=0,ly=0;
+let px=0,py=0,tx=0,ty=0,ox=0,oy=0,lx=0,ly=0;const trail=[];
 const pose=fly=>{ep.style.display=fly?'none':'';vo.style.display=fly?'':'none'};
 const place=()=>{pet.style.transform=`translate3d(${px}px,${py}px,0)`};
 const tiltTo=d=>{svg.style.transform=`rotate(${d}deg)`};
@@ -83,23 +83,49 @@ function follow(){const dx=tx-px,dy=ty-py;px+=dx*.22;py+=dy*.22;tilt+=(clamp(dx*
 place();svg.style.transform=`rotate(${tilt}deg)`;
 }
 // Gravidade: o chão é a parte visível da tela; elementos com data-plataforma viram plataformas
-const FLOOR=4,G=2600;let vy=0,last=0;
+const FLOOR=4,G=2600;let vy=0,vx=0,last=0;
 const feetOff=()=>(vb.fy-vb.y0)*pet.offsetWidth/vb.w;
 const torsoX=()=>px+(vb.cx-vb.x0)*pet.offsetWidth/vb.w;
 function floorBelow(y){const cx=torsoX();let f=innerHeight-FLOOR;
 document.querySelectorAll('[data-plataforma]').forEach(el=>{const r=el.getBoundingClientRect();if(cx>r.left&&cx<r.right&&r.top>=y-2&&r.top<f)f=r.top});return f}
-const toFlyPose=()=>{tk++;pose(true);ALL.forEach(hide);show(V);cur=V;fl.forEach(a=>a.cancel());fl=flyLoops()};
+const toFlyPose=()=>{all.style.transform='';tk++;pose(true);ALL.forEach(hide);show(V);cur=V;fl.forEach(a=>a.cancel());fl=flyLoops()};
 function fall(){if(hap){hap.cancel();hap=null}if(down&&down.b===2)down=null;clearTimeout(back);state='caindo';vy=0;
 const feet=py+feetOff();
 if(cur!==V&&floorBelow(feet)-feet>60){all.animate([{transform:'scale(1,1)'},{transform:'scale(.9,1.16)',offset:.4},{transform:'scale(1,1)'}],{duration:320,easing:'ease-out'});
 setTimeout(()=>{if(state==='caindo'&&cur!==V)toFlyPose()},120)}}
-function land(v){state='landing';const k=clamp(v/1800,.2,1);
+function land(v){all.style.transform='';state='landing';const k=clamp(v/1800,.2,1);
 all.animate([{transform:'scale(1,1)'},{transform:`scale(${1+.14*k},${1-.16*k})`,offset:.35},{transform:'scale(.98,1.03)',offset:.7},{transform:'scale(1,1)'}],{duration:480,easing:'ease-out'});
 setTimeout(()=>{fl.forEach(a=>a.cancel());fl=[];tk++;pose(false);ALL.forEach(hide);show(F.parado);cur=F.parado;pet.classList.remove('fly')},100);
 setTimeout(()=>{state='parado'},320)}
+// Quique estilo huggy: velocidade de arremesso, quique nas bordas e squash & stretch
+function bounceX(d){vx=-vx*.55;vy*=.985;impact('x')}
+function bounceY(){vy=-vy*.55;vx*=.985;impact('y')}
+function impact(ax){const k=clamp(Math.hypot(vx,vy)/1600,.15,.5);
+all.animate([{transform:'scale(1,1)'},{transform:ax==='x'?`scale(${1-k},${1+k*.8})`:`scale(${1+k*.8},${1-k})`,offset:.4},{transform:'scale(1,1)'}],{duration:300,easing:'ease-out'})}
+function throwVelocity(){
+if(trail.length<2)return null;
+const a=trail[0],b=trail[trail.length-1],dt=(b.t-a.t)/1000;
+if(dt<.03||dt>.3)return null;
+let tx=(b.x-a.x)/dt*1.1,ty=(b.y-a.y)/dt*1.1;
+if(Math.hypot(tx,ty)<380)return null;
+tx=clamp(tx,-2600,2600);ty=clamp(ty,-2600,2600);return{x:tx,y:ty}}
 function loop(t){const dt=Math.min(.033,(t-last)/1000||.016);last=t;
 if(state==='voando')follow();
+else if(state==='arremessado'){
+vx*=Math.exp(-.9*dt);vy=Math.min(vy+G*dt,2400);
+px+=vx*dt;py+=vy*dt;
+const pw=pet.offsetWidth;
+if(px<0){px=0;bounceX(-1)}else if(px+pw>innerWidth){px=innerWidth-pw;bounceX(1)}
+if(py<0){py=0;bounceY()}
+const fo=feetOff(),feet=py+fo,f=floorBelow(feet);
+if(vy>0&&feet+vy*dt>=f){if(vy>120){vy=-vy*.55;vx*=.9;impact('y')}else if(Math.abs(vx)>220&&feet-f<30){vy=-(Math.abs(vy)*.3+40);vx*=.82;impact('y')}else{py=f-fo;place();land(Math.abs(vy))}}
+place();
+const sp=Math.hypot(vx,vy);
+if(sp>60){const s=clamp(sp/1800,0,.38),a=Math.atan2(vy,vx)*180/Math.PI;
+all.style.transform=`rotate(${a}deg) scale(${1+s},${1-s*.55}) rotate(${-a}deg)}`}
+tilt+=(clamp(vx*.22,-26,26)-tilt)*.18;svg.style.transform=`rotate(${tilt}deg)`}
 else{
+if(all.style.transform)all.style.transform='';
 if(Math.abs(tilt)>.3){tilt*=.8;svg.style.transform=`rotate(${tilt}deg)`}else if(tilt){tilt=0;svg.style.transform='';svg.style.transformOrigin=''}
 const fo=feetOff(),feet=py+fo;
 if(state==='caindo'){vy+=G*dt;const f=floorBelow(feet);
@@ -108,20 +134,23 @@ else if(state==='parado'||state==='bravo'||state==='feliz'){const f=floorBelow(f
 requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function flyStart(){if(!down||down.fly||down.b!==0)return;clearTimeout(holdT);clearTimeout(back);
+trail.length=0;all.style.transform='';
 down.fly=true;state='voando';pet.classList.add('fly');const h=hand();ox=h.x;oy=h.y;svg.style.transformOrigin=`${h.x}px ${h.y}px`;aim();
 all.animate([{transform:'scale(1,1)'},{transform:'scale(.9,1.16)',offset:.4},{transform:'scale(1,1)'}],{duration:320,easing:'ease-out'});
 setTimeout(()=>{if(state!=='voando')return;if(cur!==V)toFlyPose()},120)}
-function flyEnd(){state='caindo';vy=0}
+function flyEnd(){const v=throwVelocity();vx=0;
+if(v){state='arremessado';vx=v.x;vy=v.y;svg.style.transformOrigin='50% 30%'}
+else{state='caindo';vy=0}}
 
 // Ponteiro
-svg.addEventListener('pointerdown',e=>{if(down||state==='voando'||state==='landing'||(state==='caindo'&&e.button!==0))return;e.preventDefault();
+svg.addEventListener('pointerdown',e=>{if(down||state==='voando'||state==='landing'||((state==='caindo'||state==='arremessado')&&e.button!==0))return;e.preventDefault();
 lx=e.clientX;ly=e.clientY;
 if(e.button===2){down={b:2,x:e.clientX};pat()}
 else if(e.button===0){down={b:0,x:e.clientX,y:e.clientY};holdT=setTimeout(flyStart,160)}});
 addEventListener('pointermove',e=>{if(!down)return;
 if(down.b===2){const dx=e.clientX-down.x;down.x=e.clientX;tiltTo(clamp(dx*1.5,-10,10));clearTimeout(tt);tt=setTimeout(()=>tiltTo(0),160);return}
 if(!down.fly&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)flyStart();
-if(down.fly){lx=e.clientX;ly=e.clientY;aim()}});
+if(down.fly){lx=e.clientX;ly=e.clientY;aim();trail.push({x:e.clientX,y:e.clientY,t:performance.now()});if(trail.length>8)trail.shift()}});
 const up=e=>{if(!down||(e.type==='pointerup'&&e.button!==down.b))return;const d=down;down=null;clearTimeout(holdT);
 if(d.b===2)unpat();else if(d.fly)flyEnd();else if(state!=='caindo')bravo()};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);

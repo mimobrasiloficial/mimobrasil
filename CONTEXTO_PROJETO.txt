@@ -546,8 +546,25 @@ E) VERIFICAÇÃO RESPONSIVA (03/12):
    - screenshots de teste ficaram em .shots/ (pasta apagada, não
      versionar).
 
-F) COMMITS DESTA SESSÃO (branch main):
+F) FÍSICA "HUGGY" DO PET (pedido do usuário, só código — SVG intacto):
+   - Novo estado 'arremessado' em pet-mimo.js: ao soltar o pet voando
+     (arrastar), a velocidade do ponteiro (trail dos últimos movimentos)
+     vira vx/vy do pet se > ~380px/s; senão vira 'caindo' normal.
+   - Em arremessado: gravidade + arrasto, quique nas paredes laterais,
+     teto e chão/plataformas (restituição ~0.55, atrito no chão).
+     Quique "rasante" no chão se |vx|>220 (estica e quica para os lados).
+   - Squash & stretch: all.style.transform com rotate+scale na direção
+     do movimento (proporcional à velocidade) e impact() faz squash no
+     eixo do impacto via WAAPI. land()/toFlyPose() limpam o stretch.
+   - Pet pode ser agarrado no ar (pointerdown trata 'arremessado' como
+     'caindo': hold 160ms → voando).
+   - SE pet-mimo.js FOR REGENERADO do SVG, reaplicar: estado
+     arremessado, throwVelocity, bounceX/bounceY/impact, trail,
+     alterações em flyStart/flyEnd/loop/pointerdown.
+
+G) COMMITS DESTA SESSÃO (branch main):
    - 5be0288  plataformas do pet ampliadas
    - 77419ab  carrinho demo removido + nome do usuário logado
    - 9071212  fix pet não reaparecia ao religar caindo
+   - 3c9e3a9  docs: atualização do contexto
 ================================================================================
