@@ -93,7 +93,7 @@ function fall(){if(hap){hap.cancel();hap=null}if(down&&down.b===2)down=null;clea
 const feet=py+feetOff();
 if(cur!==V&&floorBelow(feet)-feet>60){all.animate([{transform:'scale(1,1)'},{transform:'scale(.9,1.16)',offset:.4},{transform:'scale(1,1)'}],{duration:320,easing:'ease-out'});
 setTimeout(()=>{if(state==='caindo'&&cur!==V)toFlyPose()},120)}}
-function land(v){all.style.transform='';state='landing';const k=clamp(v/1800,.2,1);
+function land(v){all.style.transform='';if(hap){hap.cancel();hap=null}state='landing';const k=clamp(v/1800,.2,1);
 all.animate([{transform:'scale(1,1)'},{transform:`scale(${1+.14*k},${1-.16*k})`,offset:.35},{transform:'scale(.98,1.03)',offset:.7},{transform:'scale(1,1)'}],{duration:480,easing:'ease-out'});
 setTimeout(()=>{fl.forEach(a=>a.cancel());fl=[];tk++;pose(false);ALL.forEach(hide);show(F.parado);cur=F.parado;pet.classList.remove('fly')},100);
 setTimeout(()=>{state='parado'},320)}
@@ -148,7 +148,7 @@ lx=e.clientX;ly=e.clientY;
 if(e.button===2){down={b:2,x:e.clientX};pat()}
 else if(e.button===0){const now=performance.now();
 if(now-lastTap<300&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<30){lastTap=0;tapX=tapY=0;clearTimeout(tapTimer);clearTimeout(holdT);
-if(state==='parado'||state==='bravo'||state==='feliz')pat();return}
+if(state==='parado'||state==='bravo'||state==='feliz'){pat();setTimeout(()=>{if(!down)unpat()},1600)}return}
 tapX=e.clientX;tapY=e.clientY;lastTap=now;
 down={b:0,x:e.clientX,y:e.clientY};holdT=setTimeout(flyStart,160)}});
 addEventListener('pointermove',e=>{if(!down)return;
