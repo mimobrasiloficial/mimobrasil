@@ -561,6 +561,11 @@ F) FÍSICA "HUGGY" DO PET (pedido do usuário, só código — SVG intacto):
    - SE pet-mimo.js FOR REGENERADO do SVG, reaplicar: estado
      arremessado, throwVelocity, bounceX/bounceY/impact, trail,
      alterações em flyStart/flyEnd/loop/pointerdown.
+   - DOUBLE-TAP = CARINHO (mobile): dois toques rápidos (<300ms,
+     <30px) no pet disparam pat()/feliz — equivalente ao botão
+     direito do mouse no PC. O bravo de clique simples foi atrasado
+     260ms (tapTimer) para o 2º toque poder cancelar; tapX/tapY/
+     lastTap/tapTimer no topo das variáveis de estado.
 
 G) COMMITS DESTA SESSÃO (branch main):
    - 5be0288  plataformas do pet ampliadas

@@ -46,7 +46,7 @@ ALL.forEach(f=>{[f.o,f.p,f.b].forEach(i=>$(i).style.transition='opacity .22s');
 f.fx.forEach(i=>{const e=$(i);e.style.transition='opacity .22s,transform .4s cubic-bezier(.3,1.7,.5,1)';e.style.transformBox='fill-box';e.style.transformOrigin='center'})});
 
 let state='parado',cur=F.parado,tk=0,back,down=null,holdT,tt,tilt=0,hap=null,fl=[],raf=0;
-let px=0,py=0,tx=0,ty=0,ox=0,oy=0,lx=0,ly=0;const trail=[];
+let px=0,py=0,tx=0,ty=0,ox=0,oy=0,lx=0,ly=0;const trail=[];let tapX=0,tapY=0,lastTap=0,tapTimer=0;
 const pose=fly=>{ep.style.display=fly?'none':'';vo.style.display=fly?'':'none'};
 const place=()=>{pet.style.transform=`translate3d(${px}px,${py}px,0)`};
 const tiltTo=d=>{svg.style.transform=`rotate(${d}deg)`};
@@ -146,13 +146,17 @@ else{state='caindo';vy=0}}
 svg.addEventListener('pointerdown',e=>{if(down||state==='voando'||state==='landing'||((state==='caindo'||state==='arremessado')&&e.button!==0))return;e.preventDefault();
 lx=e.clientX;ly=e.clientY;
 if(e.button===2){down={b:2,x:e.clientX};pat()}
-else if(e.button===0){down={b:0,x:e.clientX,y:e.clientY};holdT=setTimeout(flyStart,160)}});
+else if(e.button===0){const now=performance.now();
+if(now-lastTap<300&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<30){lastTap=0;tapX=tapY=0;clearTimeout(tapTimer);clearTimeout(holdT);
+if(state==='parado'||state==='bravo'||state==='feliz')pat();return}
+tapX=e.clientX;tapY=e.clientY;lastTap=now;
+down={b:0,x:e.clientX,y:e.clientY};holdT=setTimeout(flyStart,160)}});
 addEventListener('pointermove',e=>{if(!down)return;
 if(down.b===2){const dx=e.clientX-down.x;down.x=e.clientX;tiltTo(clamp(dx*1.5,-10,10));clearTimeout(tt);tt=setTimeout(()=>tiltTo(0),160);return}
 if(!down.fly&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)flyStart();
 if(down.fly){lx=e.clientX;ly=e.clientY;aim();trail.push({x:e.clientX,y:e.clientY,t:performance.now()});if(trail.length>8)trail.shift()}});
 const up=e=>{if(!down||(e.type==='pointerup'&&e.button!==down.b))return;const d=down;down=null;clearTimeout(holdT);
-if(d.b===2)unpat();else if(d.fly)flyEnd();else if(state!=='caindo')bravo()};
+if(d.b===2)unpat();else if(d.fly)flyEnd();else if(state!=='caindo'){clearTimeout(tapTimer);tapTimer=setTimeout(()=>{if(!down&&(state==='parado'||state==='bravo'))bravo()},260)}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#pet-mimo'))e.preventDefault()});
 
