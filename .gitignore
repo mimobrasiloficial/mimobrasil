@@ -7,3 +7,6 @@ assets/js/*.txt
 
 # Artefatos de auditoria responsiva (nao versionar)
 auditoria/
+
+# Screenshots de teste locais
+.shots/
