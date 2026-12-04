@@ -82,7 +82,7 @@
         <h1 class="display ck-title">Primeiro, vamos te conhecer.</h1>
         <p class="apoio ck-sub">Você já está conectada como Lia. Confere se está tudo certinho.</p>
 
-        <div class="ck-account">
+        <div class="ck-account" data-plataforma>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;flex-shrink:0;color:var(--color-marrom)"><path d="M20 6 9 17l-5-5"/></svg>
           <p>Lia Martins · lia@mimo.exemplo</p>
           <span class="ck-account-switch">Trocar conta</span>
@@ -128,7 +128,7 @@
         <h1 class="display ck-title">Onde o carinho vai chegar?</h1>
         <p class="apoio ck-sub">Escolha o endereço e o ritmo da entrega.</p>
 
-        <div class="ck-saved-address">
+        <div class="ck-saved-address" data-plataforma>
           <p>✓ Casa · Lia Martins</p>
           <button type="button" class="ck-outline-btn">Usar outro endereço</button>
         </div>
@@ -182,7 +182,7 @@
         <hr class="ck-divider-line">
         <h2 class="display ck-section-title">Seu jeito de receber</h2>
 
-        <button type="button" class="ck-ship-option is-selected" data-frete="12" data-frete-nome="Entrega padrão" data-prazo="até 5 dias úteis após a confirmação · previsão 16/11">
+        <button type="button" class="ck-ship-option is-selected" data-plataforma data-frete="12" data-frete-nome="Entrega padrão" data-prazo="até 5 dias úteis após a confirmação · previsão 16/11">
           <span class="ck-radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
           <span class="ck-ship-info">
             <span class="ck-ship-name">Entrega padrão</span>
@@ -190,7 +190,7 @@
           </span>
           <span class="ck-ship-price">R$ 12,00</span>
         </button>
-        <button type="button" class="ck-ship-option" data-frete="22" data-frete-nome="Entrega expressa" data-prazo="até 2 dias úteis após a confirmação">
+        <button type="button" class="ck-ship-option" data-plataforma data-frete="22" data-frete-nome="Entrega expressa" data-prazo="até 2 dias úteis após a confirmação">
           <span class="ck-radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
           <span class="ck-ship-info">
             <span class="ck-ship-name">Entrega expressa</span>
@@ -217,7 +217,7 @@
           <button type="button" class="ck-pay-tab" data-pay="boleto">Boleto</button>
         </div>
 
-        <div class="ck-card-box" data-pay-panel="cartao">
+        <div class="ck-card-box" data-plataforma data-pay-panel="cartao">
           <div class="ck-card-head">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
             <h3>Cartão de crédito</h3>
@@ -248,7 +248,7 @@
         </div>
 
         <!-- Pagamento via Pix (demonstrativo) -->
-        <div class="ck-card-box ck-pay-panel" data-pay-panel="pix" hidden>
+        <div class="ck-card-box ck-pay-panel" data-plataforma data-pay-panel="pix" hidden>
           <div class="ck-card-head">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 8l8 5 8-5-8-5Z"/><path d="m4 13 8 5 8-5"/></svg>
             <h3>Pix</h3>
@@ -267,7 +267,7 @@
         </div>
 
         <!-- Pagamento via Boleto (demonstrativo) -->
-        <div class="ck-card-box ck-pay-panel" data-pay-panel="boleto" hidden>
+        <div class="ck-card-box ck-pay-panel" data-plataforma data-pay-panel="boleto" hidden>
           <div class="ck-card-head">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
             <h3>Boleto bancário</h3>
@@ -298,7 +298,7 @@
           <p class="ck-note">Boleto meramente ilustrativo. Não utilize para pagamento real.</p>
         </div>
 
-        <div class="ck-dest-box">
+        <div class="ck-dest-box" data-plataforma>
           <div class="ck-dest-head">
             <strong>Seu Mimo vai para</strong>
             <span class="ck-account-switch">Alterar</span>
@@ -331,7 +331,7 @@
         <p class="apoio ck-done-sub">Pagamento aprovado. Agora a gente cuida de cada detalhe para o seu momento chegar bonito.</p>
         <p class="apoio ck-done-email">Enviamos a confirmação para lia@mimo.exemplo.</p>
 
-        <div class="ck-order-status">
+        <div class="ck-order-status" data-plataforma>
           <div class="ck-order-status-head">
             <h3>Agora é com a gente.</h3>
             <span class="ck-status-pill">Pagamento aprovado</span>
@@ -358,7 +358,7 @@
           <p class="ck-order-note">Pedido, endereço, pagamento e prazo demonstrativos.</p>
         </div>
 
-        <div class="ck-club-earn">
+        <div class="ck-club-earn" data-plataforma>
           <img src="assets/img/logo-simbolo.png" alt="Símbolo MIMO">
           <div class="ck-club-earn-text">
             <h3>Você ganhou 57 Mimos com este pedido</h3>
@@ -380,7 +380,7 @@
       </section>
 
       <!-- ===================== RESUMO LATERAL ===================== -->
-      <aside class="ck-resumo">
+      <aside class="ck-resumo" data-plataforma>
         <h2 class="display ck-resumo-title">Seu momento, em uma caixa.</h2>
         <p class="apoio ck-resumo-note">2 itens • um carinho para a Ana e uma pausa para você.</p>
 
