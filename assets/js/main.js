@@ -23,29 +23,8 @@ document.querySelector('.hero__play')?.addEventListener('click', () => {
 
 // ===== Conta e carrinho (persistidos no navegador — modo demonstração) =====
 window.MimoAuth = (function () {
-  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart', seeded: 'mimo_seeded', points: 'mimo_points' };
+  const KEYS = { users: 'mimo_users', session: 'mimo_session', cart: 'mimo_cart', points: 'mimo_points' };
   const DEMO = { name: 'Lia Martins', email: 'lia@mimo.com', senha: 'mimo123' };
-
-  const DEMO_CART = [
-    {
-      img: 'assets/img/cart-item-1.jpg',
-      alt: 'Caixa Mimo Personalizável',
-      name: 'Caixa Mimo Personalizável',
-      meta: 'Rosé · 12 corações · Ao leite · Brigadeiro',
-      price: 89.9,
-      msg: 'Para: Ana · “Ana, que essa nova fase seja tão doce quanto você. Tô aqui, sempre. Com carinho, Lia ♡”',
-      qty: 1,
-    },
-    {
-      img: 'assets/img/cart-item-2.jpg',
-      alt: 'Barra Meio Amargo 70%',
-      name: 'Barra Meio Amargo 70%',
-      meta: '90 g · 1 unidade',
-      price: 24.9,
-      msg: 'Sem mensagem personalizada',
-      qty: 1,
-    },
-  ];
 
   const read = (key, fallback) => {
     try {
@@ -62,9 +41,24 @@ window.MimoAuth = (function () {
     return list;
   };
 
-  return {
-    DEMO_CART,
+  // Limpeza única: remove o carrinho demo que as versões antigas
+  // semeavam automaticamente na conta da Lia
+  try {
+    if (localStorage.getItem('mimo_cleanup_v1') !== '1') {
+      localStorage.setItem('mimo_cleanup_v1', '1');
+      const legacy = read('mimo_cart_lia@mimo.com', null);
+      const seededDemo =
+        Array.isArray(legacy) && legacy.length === 2 &&
+        legacy[0]?.name === 'Caixa Mimo Personalizável' &&
+        legacy[0]?.msg?.includes('Para: Ana') &&
+        legacy[1]?.name === 'Barra Meio Amargo 70%' &&
+        legacy[1]?.msg === 'Sem mensagem personalizada';
+      if (seededDemo) localStorage.removeItem('mimo_cart_lia@mimo.com');
+      localStorage.removeItem('mimo_seeded');
+    }
+  } catch { /* sem localStorage: ignora */ }
 
+  return {
     user() {
       const email = localStorage.getItem(KEYS.session);
       if (!email) return null;
@@ -78,7 +72,6 @@ window.MimoAuth = (function () {
       if (!found) return null;
       localStorage.setItem(KEYS.session, found.email);
       this.migrateLegacyCart();
-      this.seedCart();
       return found;
     },
 
@@ -88,7 +81,6 @@ window.MimoAuth = (function () {
       list.push({ name, email, senha });
       write(KEYS.users, list);
       localStorage.setItem(KEYS.session, email);
-      this.seedCart();
       return 'ok';
     },
 
@@ -138,15 +130,6 @@ window.MimoAuth = (function () {
       return true;
     },
 
-    seedCart() {
-      // Itens demo: só na primeira vez e apenas para a conta demo —
-      // nunca repõe produtos após compra ou esvaziamento manual
-      if (localStorage.getItem(KEYS.seeded)) return;
-      if (this.user()?.email !== DEMO.email) return;
-      localStorage.setItem(KEYS.seeded, '1');
-      if (!this.cart().length) this.saveCart(DEMO_CART.map((i) => ({ ...i })));
-    },
-
     points() {
       const email = localStorage.getItem(KEYS.session);
       if (!email) return 0;
@@ -181,6 +164,47 @@ window.MimoAuth = (function () {
   if (user && welcome) {
     const first = user.name.trim().split(/\s+/)[0];
     welcome.textContent = welcome.textContent.replace(/Oi, [^.]+/, `Oi, ${first}`);
+  }
+
+  // Dados do usuário logado nas páginas de conta, club e checkout
+  if (user) {
+    const full = user.name.trim();
+    const first = full.split(/\s+/)[0];
+    const safeName = full.replace(/[<>&]/g, '');
+    const safeFirst = first.replace(/[<>&]/g, '');
+
+    const clubWelcome = document.querySelector('.club-area__welcome-title');
+    if (clubWelcome) {
+      clubWelcome.textContent = clubWelcome.textContent.replace(/Oi, [^.]+/, `Oi, ${safeFirst}`);
+    }
+
+    // conta.html — dados pessoais e endereço
+    document.querySelectorAll('[data-conta-nome]').forEach((el) => { el.textContent = safeName; });
+    document.querySelectorAll('[data-conta-email]').forEach((el) => { el.textContent = user.email; });
+    document.querySelectorAll('[data-conta-endereco]').forEach((el) => { el.textContent = `Casa • ${safeName}`; });
+
+    // checkout.html — conta, formulário e confirmação
+    const ckSub = [...document.querySelectorAll('.ck-sub')].find((el) => el.textContent.includes('Lia'));
+    if (ckSub) ckSub.innerHTML = ckSub.innerHTML.replace(/\bLia\b/g, safeFirst);
+    const nomeInput = document.getElementById('ck-nome');
+    const emailInput = document.getElementById('ck-email');
+    const destInput = document.getElementById('ck-dest');
+    if (nomeInput) nomeInput.value = safeName;
+    if (emailInput) emailInput.value = user.email;
+    if (destInput) destInput.value = safeName;
+    document.querySelectorAll('[data-ck-account]').forEach((el) => { el.textContent = `${safeName} · ${user.email}`; });
+    document.querySelectorAll('[data-ck-saved]').forEach((el) => { el.textContent = `✓ Casa · ${safeName}`; });
+    document.querySelectorAll('[data-ck-dest-line]').forEach((el) => { el.innerHTML = el.innerHTML.replace('Lia Martins', safeName); });
+    const doneTitle = document.querySelector('.ck-done-title');
+    if (doneTitle) doneTitle.innerHTML = doneTitle.innerHTML.replace('Pronto, Lia', `Pronto, ${safeFirst}`);
+    const doneEmail = document.querySelector('.ck-done-email');
+    if (doneEmail) doneEmail.textContent = `Enviamos a confirmação para ${user.email}.`;
+    document.querySelectorAll('[data-ck-entrega]').forEach((el) => { el.innerHTML = el.innerHTML.replace('Lia Martins', safeName); });
+
+    // Assinatura "Com carinho, Lia" nos mimos criados e itens do resumo
+    document.querySelectorAll('.conta__creation-note, .ck-ri-msg').forEach((el) => {
+      el.innerHTML = el.innerHTML.replace(/\bLia\b/g, safeFirst);
+    });
   }
 
   // Saldo de Mimos do Club — hidratado da conta logada
